@@ -8,74 +8,43 @@
 import SwiftUI
 
 struct Stars_: View {
+    
+    @Binding var grade: Int
+    
     var body: some View {
         ZStack {
-            
             Color.black
                 .edgesIgnoringSafeArea(.all)
             
-            VStack (alignment: .leading) {
-                
+            VStack(alignment: .leading) {
                 Text("Avalie seu dia")
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.leading, 16)
                     .padding(.top, 16)
                 
-                HStack{
-                    
-                    
+                HStack {
                     Spacer()
-                    
-                    Image(systemName: "star")
-                        .resizable()
-                        .foregroundStyle(.white)
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                    
-                    Spacer()
-                    
-                    Image(systemName: "star")
-                        .resizable()
-                        .foregroundStyle(.white)
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                    
-                    Spacer()
-                    
-                    Image(systemName: "star")
-                        .resizable()
-                        .foregroundStyle(.white)
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                    
-                    Spacer()
-                    
-                    Image(systemName: "star")
-                        .resizable()
-                        .foregroundStyle(.white)
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                    
-                    Spacer()
-                    
-                    Image(systemName: "star")
-                        .resizable()
-                        .foregroundStyle(.white)
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                    
-                    Spacer()
-                    
+                    ForEach(0..<5, id: \.self) { index in
+                        Image(systemName: index < grade ? "star.fill" : "star")
+                            .resizable()
+                            .foregroundStyle(.white)
+                            .scaledToFit()
+                            .frame(width: 24, height: 24)
+                            .onTapGesture {
+                                grade = index + 1
+                            }
+                        Spacer()
+                    }
                 }
                 .padding(.vertical, 16)
             }
-            
-            
         }
     }
 }
 
+
 #Preview {
-    Stars_()
+    @State var grade = 3
+    return Stars_(grade: $grade)
 }

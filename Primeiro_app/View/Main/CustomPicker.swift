@@ -8,11 +8,25 @@
 import SwiftUI
 
 struct CustomPicker: View {
+    
+    @Binding var activePage: String
+    var pages: [String]
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        ZStack(alignment: .top) {
+            Color.black
+            
+            Picker(selection: $activePage, label: Text("Tarefas")) {
+                ForEach(pages, id: \.self) { page in
+                    Text(page)
+                        .tag(page)
+                }
+            }
+            .pickerStyle(SegmentedPickerStyle())
+            .padding(16)
+            .padding(.bottom, 32)
+        }
+        .frame(height: 44)
     }
 }
 
-#Preview {
-    CustomPicker()
-}

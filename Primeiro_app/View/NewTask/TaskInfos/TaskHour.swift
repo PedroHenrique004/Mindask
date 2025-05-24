@@ -8,11 +8,34 @@
 import SwiftUI
 
 struct TaskHour: View {
+    
+    @Binding var horarioSelecionado: Date
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            HStack {
+                Text("Horário: ")
+                    .foregroundStyle(.white)
+                    .fontWeight(.bold)
+                    .padding(.leading, 24)
+                
+                Group {
+                    DatePicker("", selection: $horarioSelecionado, displayedComponents: .hourAndMinute)
+                        .accentColor(Color.red)
+                        .datePickerStyle(CompactDatePickerStyle())
+                        .labelsHidden()
+                        .padding()
+                        .cornerRadius(10)
+                }
+                .colorInvert()
+                .colorMultiply(Color.white)
+            }
+        }
     }
 }
 
 #Preview {
-    TaskHour()
+    @Previewable @State var sampleDate = Date()
+    TaskHour(horarioSelecionado: $sampleDate)
 }
+

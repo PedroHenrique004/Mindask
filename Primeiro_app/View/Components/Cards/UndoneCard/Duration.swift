@@ -8,11 +8,38 @@
 import SwiftUI
 
 struct Duration: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+    
+    var utils = TimeUtils()
+    
+    @Binding var task: TaskModel
+    
+    var hourString: String {
+        utils.formatDate(date: task.hour)
     }
-}
 
-#Preview {
-    Duration()
+    var durationString: String {
+        utils.secondsToHoursMinutesSeconds(Int(task.duration))
+    }
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            HStack {
+                Image(systemName: "timer")
+                    .foregroundStyle(.white)
+                    .font(.system(size: 24))
+                
+                Text("\(durationString)")
+                    .foregroundStyle(.white)
+                    .font(.system(size: 16))
+            }
+            .padding(.bottom, 10)
+            
+            if let group = task.group {
+                Text("#\(group.name)")
+                    .foregroundStyle(.white)
+                    .fontWeight(.light)
+                    .font(.system(size: 10))
+            }
+        }
+    }
 }

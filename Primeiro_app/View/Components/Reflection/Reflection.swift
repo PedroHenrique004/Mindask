@@ -9,75 +9,35 @@ import SwiftUI
 
 struct Reflection: View {
     
-    @State var dayText: String = ""
-    @State var dayReflection: String = ""
-
+    @State private var grade: Int = 0
+    @State private var dailyPhrase: String = ""
+    @State private var reflectionText: String = ""
     
     var body: some View {
-        ZStack (alignment: .topLeading){
+        ZStack(alignment: .topLeading) {
             Color.black
                 .edgesIgnoringSafeArea(.all)
             
             VStack {
-                ScrollView{
-                    
-                    VStack(alignment: .leading){
-                      
+                VStack(alignment: .leading) {
+                    ScrollView(.vertical, showsIndicators: true) {
                         
-                        Stars_()
+                        Stars_(grade: $grade)
                         
-                        Text("Frase do dia")
-                            .foregroundStyle(.white)
-                            .font(.headline)
-                            .padding(.leading, 16)
-                            .padding(.vertical, 16)
+                        Quote(quote: $dailyPhrase)
                         
-                        
-                        ZStack(alignment: .leading) {
-                            if dayText.isEmpty {
-                                Text("Resuma seu dia em uma frase")
-                                    .foregroundColor(.customGray)
-                                    .padding(.horizontal, 32)
-                            }
-                            
-                            TextField("", text: $dayText)
-                                .foregroundColor(.white)
-                                .font(.body)
-                                .padding()
-                                .padding(.horizontal, 16)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 50)
-                                        .stroke(Color.white, lineWidth: 2)
-                                        .padding(.horizontal, 16)
-                                )
-                        }
-                        
-                        Text("Reflita sobre o dia")
-                            .foregroundStyle(.white)
-                            .font(.headline)
-                            .padding(.leading, 16)
-                            .padding(.vertical, 16)
-                        
-                        TextEditor(text: $dayReflection)
-                            .foregroundStyle(.white)
-                            .scrollContentBackground(.hidden)
-                            .background(.black)
-                            .font(.body)
-                            .padding(8)
-                            .frame(height: 240)
-                            .background(
-                                RoundedRectangle(cornerRadius: 16)
-                                    .fill(Color.black)
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 16)
-                                    .stroke(Color.white, lineWidth: 2)
-                            )
-                            .padding(.horizontal, 16)
+                        Thoughts(dailyReflection: $reflectionText)
                     }
                 }
                 
-                CustomButton(buttonMensage: "Salvar")
+                CustomButton(buttonMensage: "Salvar") {
+                    let reflection = ReflectionModel(
+                        dailyPhrase: dailyPhrase,
+                        grade: grade,
+                        reflection: reflectionText
+                    )
+                    print(reflection)
+                }
             }
         }
     }

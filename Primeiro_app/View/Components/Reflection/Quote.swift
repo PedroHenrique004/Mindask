@@ -9,46 +9,48 @@ import SwiftUI
 
 struct Quote: View {
     
-    @State var quote: String = ""
+    @Binding var quote: String
     
     var body: some View {
-        
         ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
-        
-            VStack (alignment: .leading){
+            
+            VStack(alignment: .leading) {
                 Text("Frase do dia")
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.leading, 16)
-                    .padding(.vertical, 16)
-                
+                    .padding(.top, 16)
                 
                 ZStack(alignment: .leading) {
-                    if quote.isEmpty {
-                        Text("Resuma seu dia em uma frase")
-                            .foregroundColor(.customGray)
-                            .padding(.horizontal, 32)
-                    }
-                    
                     TextField("", text: $quote)
                         .foregroundColor(.white)
                         .font(.body)
                         .padding()
-                        .padding(.horizontal, 16)
                         .background(
-                            RoundedRectangle(cornerRadius: 50)
+                            RoundedRectangle(cornerRadius: 8)
                                 .stroke(Color.white, lineWidth: 2)
-                                .padding(.horizontal, 16)
                         )
+                        .padding(.horizontal, 16)
+                        .padding(.top, 16)
+                        .padding(.bottom, 16)
+                    
+                    if quote.isEmpty {
+                        Text("Resuma seu dia em uma frase")
+                            .foregroundColor(.customLightGray)
+                            .padding(.leading, 32)
+                    }
                 }
-
+                .padding(.bottom, 16)
             }
         }
     }
 }
 
+
 #Preview {
-    Quote()
+    @State var quote = "Hoje foi um dia incrível!"
+    return Quote(quote: $quote)
 }
+
