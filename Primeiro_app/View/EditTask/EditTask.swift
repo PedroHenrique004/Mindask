@@ -35,54 +35,57 @@ struct EditTask: View {
         ZStack(alignment: .topLeading) {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            VStack {
-                VStack(alignment: .leading) {
-                    TaskName(taskName: $taskName)
+            ScrollView {
+                VStack {
+                    VStack(alignment: .leading) {
+                        TaskName(taskName: $taskName)
 
-                    Importance(isImportant: $isImportant)
+                        Importance(isImportant: $isImportant)
 
-                    TaskHour(horarioSelecionado: $taskHour)
+                        TaskHour(horarioSelecionado: $taskHour)
 
-                    TaskDuration(duration: $duration)
+                        TaskDuration(duration: $duration)
 
-                    VStack {
-                        HStack {
-                            Text("Seus grupos")
-                            Spacer()
-                            Button {
-                                isPresented.toggle()
-                            } label: {
-                                Image(systemName: "info.circle")
+                        VStack {
+                            HStack {
+                                Text("Seus grupos")
+                                Spacer()
+                                Button {
+                                    isPresented.toggle()
+                                } label: {
+                                    Image(systemName: "info.circle")
+                                }
                             }
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 24)
+                            .fontWeight(.bold)
+                            .font(.title2)
+
+                            TaskGroup(showGroupView: $showGroupView, showAddTask: .constant(false), selectedGroup: $selectedGroup)
                         }
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 24)
-                        .fontWeight(.bold)
-                        .font(.title2)
+                    }
+                    .padding(.top, 24)
+                    .padding(.horizontal, 16)
 
-                        TaskGroup(showGroupView: $showGroupView, showAddTask: .constant(false), selectedGroup: $selectedGroup)
+                    Spacer()
+
+                    CustomButton(buttonMensage: "Salvar Alterações") {
+                        if isValidTask() {
+                            task.name = taskName
+                            task.isImportant = isImportant
+                            task.hour = taskHour
+                            task.duration = duration
+                            task.group = selectedGroup
+                            dismiss()
+                        } else {
+                            showValidationAlert = true
+                        }
+                    }
+                    .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
+                        Button("OK", role: .cancel) { }
                     }
                 }
-                .padding(.top, 24)
-                .padding(.horizontal, 16)
-
-                Spacer()
-
-                CustomButton(buttonMensage: "Salvar Alterações") {
-                    if isValidTask() {
-                        task.name = taskName
-                        task.isImportant = isImportant
-                        task.hour = taskHour
-                        task.duration = duration
-                        task.group = selectedGroup
-                        dismiss()
-                    } else {
-                        showValidationAlert = true
-                    }
-                }
-                .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
-                    Button("OK", role: .cancel) { }
-                }
+                .scrollDismissesKeyboard(.interactively) 
             }
 
             CustomAlert(
@@ -133,5 +136,3 @@ struct EditTask: View {
         EditTask(task: task)
     }
 }
-
-

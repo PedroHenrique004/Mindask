@@ -18,16 +18,16 @@ struct NewTask: View {
         ZStack(alignment: .topLeading) {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            VStack {
-                VStack(alignment: .leading) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {  // <== Define alinhamento e espaçamento consistente
                     TaskName(taskName: $taskName)
-
+                    
                     Importance(isImportant: $isImportant)
-
+                    
                     TaskHour(horarioSelecionado: $taskHour)
-
+                    
                     TaskDuration(duration: $duration)
-
+                    
                     VStack {
                         HStack {
                             Text("Seus grupos")
@@ -39,47 +39,50 @@ struct NewTask: View {
                             }
                         }
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 24)
+                        .padding(.vertical, 8)
                         .fontWeight(.bold)
                         .font(.title2)
 
                         TaskGroup(showGroupView: $showGroupView, showAddTask: $showAddTask, selectedGroup: $selectedGroup)
                     }
-                }
-                .padding(.top, 24)
-                .padding(.horizontal, 16)
 
-                Spacer()
+                    Spacer(minLength: 0)
 
-                CustomButton(buttonMensage: "Salvar") {
-                    if isValidTask() {
-                        let novaTarefa = TaskModel(
-                            name: taskName,
-                            hour: taskHour,
-                            duration: duration,
-                            isImportant: isImportant,
-                            done: false,
-                            group: selectedGroup,
-                            createdTo: Date()
-                        )
+                    CustomButton(buttonMensage: "Salvar") {
+                        if isValidTask() {
+                            let novaTarefa = TaskModel(
+                                name: taskName,
+                                hour: taskHour,
+                                duration: duration,
+                                isImportant: isImportant,
+                                done: false,
+                                group: selectedGroup,
+                                createdTo: Date()
+                            )
 
-                        modelContext.insert(novaTarefa)
+                            modelContext.insert(novaTarefa)
 
-                        do {
-                            try modelContext.save()
-                        } catch {
-                            print("Erro ao salvar a tarefa: \(error.localizedDescription)")
+                            do {
+                                try modelContext.save()
+                            } catch {
+                                print("Erro ao salvar a tarefa: \(error.localizedDescription)")
+                            }
+
+                            showAddTask = false
+                        } else {
+                            showValidationAlert = true
                         }
-
-                        showAddTask = false
-                    } else {
-                        showValidationAlert = true
+                    }
+                    .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
+                        Button("OK", role: .cancel) { }
                     }
                 }
-                .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
-                    Button("OK", role: .cancel) { }
-                }
+                .padding(.horizontal, 16)  // <== Padding aplicado no VStack, não individualmente
+                .padding(.top, 24)
             }
+            .scrollDismissesKeyboard(.interactively)
+
+
 
             CustomAlert(
                 isPresented: $isPresented,
