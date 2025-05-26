@@ -4,38 +4,26 @@ struct Cards: View {
     
     var utils = TimeUtils()
     
-    @State var tasks = TaskModel.tasksMockUp
+    var tasks: [TaskModel]
     @State private var updateTrigger = UUID()
     
     var referenceDate: Date
 
-    var filteredTasks: [Binding<TaskModel>] {
-        let date = Calendar.current.startOfDay(for: referenceDate)
-        return $tasks.filter { Calendar.current.isDate($0.wrappedValue.createdTo, inSameDayAs: date) }
-    }
-    
     var body: some View {
-        ZStack (){
+        ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
             
             VStack {
-                
-                if filteredTasks.isEmpty {
+                if tasks.isEmpty {
                     NoTasks(referenceDate: referenceDate)
-                }
-
-                else {
-                    ForEach(filteredTasks, id: \.id) { $task in
-                        if task.done {
-                            DoneCard(task: $task)
-                        }
+                } else {
+                    ForEach(tasks.filter { $0.done }, id: \.id) { task in
+                        DoneCard(task: task)
                     }
                     
-                    ForEach(filteredTasks, id: \.id) { $task in
-                        if !task.done {
-                            UndoneCard(task: $task, updateTrigger: $updateTrigger)
-                        }
+                    ForEach(tasks.filter { !$0.done }, id: \.id) { task in
+                        UndoneCard(task: task, updateTrigger: $updateTrigger)
                     }
                 }
             }
@@ -45,5 +33,5 @@ struct Cards: View {
 }
 
 #Preview {
-    Cards(referenceDate: Date())
+    Cards(tasks: [], referenceDate: Date())
 }

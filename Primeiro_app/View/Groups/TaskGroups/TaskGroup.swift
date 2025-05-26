@@ -6,23 +6,22 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TaskGroup: View {
-    
     @Binding var showGroupView: Bool
     @Binding var showAddTask: Bool
     @Binding var selectedGroup: GroupModel?
-    
+
+    @Query var groups: [GroupModel]
     @State private var showGroups = false
     @State private var showCreateGroup = false
-    @State private var groups: [GroupModel] = GroupModelMockUp.groups
-    
+
     var body: some View {
         ZStack {
             Color.black.edgesIgnoringSafeArea(.all)
-            
+
             VStack(alignment: .leading) {
-                
                 if groups.isEmpty {
                     Text("Você ainda não criou nenhum grupo")
                         .foregroundStyle(.white)
@@ -37,18 +36,18 @@ struct TaskGroup: View {
                                     Rectangle()
                                         .stroke(Color.white, lineWidth: 1)
                                         .frame(width: 10, height: 10)
-                                    
+
                                     if selectedGroup?.id == group.id {
                                         Rectangle()
                                             .fill(Color.customGreen)
                                             .frame(width: 10, height: 10)
                                     }
                                 }
-                                
+
                                 Text(group.name)
                                     .foregroundStyle(.white)
                                     .font(.caption)
-                                
+
                                 Spacer()
                             }
                             .contentShape(Rectangle())
@@ -59,12 +58,12 @@ struct TaskGroup: View {
                         }
                     }
                 }
-                
+
                 Spacer()
-                
+
                 HStack {
                     Spacer()
-                    
+
                     Button {
                         showGroups = true
                     } label: {
@@ -72,7 +71,7 @@ struct TaskGroup: View {
                             .underline()
                             .foregroundStyle(.white)
                     }
-                    
+
                     Spacer()
                 }
             }
@@ -92,9 +91,10 @@ struct TaskGroup: View {
     @State var showAddTask = false
     @State var selectedGroup: GroupModel? = nil
 
-    TaskGroup(
+    return TaskGroup(
         showGroupView: $showGroupView,
         showAddTask: $showAddTask,
         selectedGroup: $selectedGroup
     )
 }
+

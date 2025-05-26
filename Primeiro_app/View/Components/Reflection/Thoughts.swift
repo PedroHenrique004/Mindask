@@ -8,21 +8,20 @@
 import SwiftUI
 
 struct Thoughts: View {
-    
     @Binding var dailyReflection: String
-    
+
     var body: some View {
         ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
-            
+
             VStack(alignment: .leading) {
                 Text("Reflita sobre o dia")
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.leading, 16)
                     .padding(.bottom, 16)
-                
+
                 TextEditor(text: $dailyReflection)
                     .foregroundStyle(.white)
                     .scrollContentBackground(.hidden)
@@ -38,7 +37,7 @@ struct Thoughts: View {
                         ZStack(alignment: .topLeading) {
                             RoundedRectangle(cornerRadius: 8)
                                 .stroke(Color.white, lineWidth: 2)
-                            
+
                             if dailyReflection.isEmpty {
                                 Text("O que você pensou hoje?")
                                     .foregroundColor(.customLightGray)
@@ -51,10 +50,3 @@ struct Thoughts: View {
         }
     }
 }
-
-
-#Preview {
-    @State var reflection = "Refleti sobre o valor da gratidão."
-    return Thoughts(dailyReflection: $reflection)
-}
-

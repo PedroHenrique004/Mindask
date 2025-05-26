@@ -8,11 +8,9 @@
 import SwiftUI
 
 struct DoneCard: View {
-    
     var utils = TimeUtils()
-    
-    @Binding var task: TaskModel
-    
+    var task: TaskModel
+
     var hourString: String {
         utils.formatDate(date: task.hour)
     }
@@ -25,9 +23,7 @@ struct DoneCard: View {
                     .font(.headline)
                     .fontWeight(.semibold)
                     .strikethrough(true)
-                
                 Spacer()
-                
                 Image(systemName: "checkmark.circle")
                     .foregroundStyle(task.done ? .white : .red)
                     .font(.headline)
@@ -40,17 +36,5 @@ struct DoneCard: View {
         .cornerRadius(15)
         .padding(.bottom, 8)
     }
-}
-
-#Preview {
-    DoneCard(task: .constant(
-        TaskModel(
-            name: "Exemplo",
-            hour: Date(),
-            duration: 1800,
-            isImportant: true,
-            done: true
-        )
-    ))
 }
 

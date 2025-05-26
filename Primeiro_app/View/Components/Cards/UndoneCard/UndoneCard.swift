@@ -5,15 +5,15 @@
 //  Created by Pedro Santos on 13/05/25.
 //
 
+import SwiftData
 import SwiftUI
 
 struct UndoneCard: View {
-    
     var utils = TimeUtils()
-    
-    @Binding var task: TaskModel
+
+    @Bindable var task: TaskModel
     @Binding var updateTrigger: UUID
-    
+
     var hourString: String {
         utils.formatDate(date: task.hour)
     }
@@ -21,16 +21,15 @@ struct UndoneCard: View {
     var durationString: String {
         utils.secondsToHoursMinutesSeconds(Int(task.duration))
     }
-    
+
     var body: some View {
         VStack {
             VStack(alignment: .leading) {
-                CardTitle(task: $task)
-                
+                CardTitle(task: task)
                 HStack {
-                    Duration(task: $task) 
+                    Duration(task: task)
                     Spacer()
-                    FinishButton(updateTrigger: $updateTrigger, task: $task)
+                    FinishButton(updateTrigger: $updateTrigger, task: task)
                 }
                 .padding(16)
             }

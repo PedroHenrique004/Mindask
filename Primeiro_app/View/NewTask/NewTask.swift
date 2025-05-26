@@ -1,29 +1,17 @@
 import SwiftUI
+import SwiftData
 
 struct NewTask: View {
-    @Binding var showAddTask: Bool
+    @Environment(\.modelContext) private var modelContext
 
+    @Binding var showAddTask: Bool
     @State private var taskName: String = ""
     @State private var isImportant: Bool = false
     @State private var taskHour: Date = Date()
-    
-    @State var isPresented: Bool
-    
-    @State private var showGroupView = false
-    
+    @State private var duration: TimeInterval = 0
     @State private var selectedGroup: GroupModel? = nil
-
-    @State var taskValues = TaskModel(
-        name: "",
-        hour: Date(),
-        duration: 0,
-        isImportant: false,
-        done: false,
-        group: nil,
-        id: UUID(),
-        createdTo: Date()
-    )
-
+    @State private var showGroupView = false
+    @State var isPresented: Bool
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -32,25 +20,15 @@ struct NewTask: View {
             VStack {
                 VStack(alignment: .leading) {
                     TaskName(taskName: $taskName)
-                        .onChange(of: taskName) {
-                            taskValues.name = taskName
-                        }
 
                     Importance(isImportant: $isImportant)
-                        .onChange(of: isImportant) {
-                            taskValues.isImportant = isImportant
-                        }
 
                     TaskHour(horarioSelecionado: $taskHour)
-                        .onChange(of: taskHour) {
-                            taskValues.hour = taskHour
-                        }
 
-                    TaskDuration(duration: $taskValues.duration)
-                    
+                    TaskDuration(duration: $duration)
+
                     VStack {
                         HStack {
-
                             Text("Seus grupos")
                             Spacer()
                             Button {
@@ -65,7 +43,6 @@ struct NewTask: View {
                         .font(.title2)
 
                         TaskGroup(showGroupView: $showGroupView, showAddTask: $showAddTask, selectedGroup: $selectedGroup)
-
                     }
                 }
                 .padding(.top, 24)
@@ -77,27 +54,31 @@ struct NewTask: View {
                     let novaTarefa = TaskModel(
                         name: taskName,
                         hour: taskHour,
-                        duration: taskValues.duration,
+                        duration: duration,
                         isImportant: isImportant,
                         done: false,
                         group: selectedGroup,
-                        id: UUID(),
                         createdTo: Date()
                     )
-                    createTask(newTask: novaTarefa)
+
+                    modelContext.insert(novaTarefa)
+
+                    do {
+                        try modelContext.save()
+                    } catch {
+                        print("Erro ao salvar a tarefa: \(error.localizedDescription)")
+                    }
+
                     showAddTask = false
                 }
-
             }
-            
+
             CustomAlert(
                 isPresented: $isPresented,
                 iconName: "questionmark",
                 message: "Grupos são uma forma de organizar suas tarefas que possuem padrões e se repetem com frequência na sua rotina.",
                 closeButtonText: "Fechar",
-                onClose: {
-                    print("Fechou")
-                }
+                onClose: { print("Fechou") }
             )
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -137,3 +118,4 @@ struct NewTask: View {
         NewTask(showAddTask: .constant(true), isPresented: isPresented)
     }
 }
+

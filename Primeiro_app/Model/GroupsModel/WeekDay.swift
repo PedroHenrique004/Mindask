@@ -30,4 +30,3 @@ public enum WeekDay: String, CaseIterable, Codable, Identifiable {
         }
     }
 }
-

@@ -53,4 +53,3 @@ struct Quote: View {
     @State var quote = "Hoje foi um dia incrível!"
     return Quote(quote: $quote)
 }
-

@@ -6,10 +6,16 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TasksView: View {
+    @Query var tasks: [TaskModel]
 
     var referenceDate: Date
+
+    var filteredTasks: [TaskModel] {
+        tasks.filter { Calendar.current.isDate($0.createdTo, inSameDayAs: referenceDate) }
+    }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -17,14 +23,10 @@ struct TasksView: View {
                 .edgesIgnoringSafeArea(.all)
             
             ScrollView(.vertical, showsIndicators: true) {
-                if TaskModel.tasksMockUp.isEmpty == false {
-                    Cards(referenceDate: referenceDate)
+                if !filteredTasks.isEmpty {
+                    Cards(tasks: filteredTasks, referenceDate: referenceDate)
                 } else {
-                    Text("Você ainda não possui nenhuma tarefa criada!")
-                        .foregroundStyle(.white)
-                        .font(.caption)
-                        .padding(.leading, 16)
-                        .padding(.top, 16)
+                    NoTasks(referenceDate: referenceDate)
                 }
             }
         }

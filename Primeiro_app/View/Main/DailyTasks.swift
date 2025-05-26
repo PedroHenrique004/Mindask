@@ -45,9 +45,7 @@ struct DailyTasks: View {
                             Group {
                                 if activePage == "Tarefas" {
                                     TasksView(referenceDate: referenceDate)
-                                }
-                                else
-                                {
+                                } else {
                                     if referenceDate > Date() {
                                         CustomAlert(
                                             isPresented: $isPresented,
@@ -58,12 +56,9 @@ struct DailyTasks: View {
                                                 activePage = "Tarefas"
                                             }
                                         )
-                                    }
-                                    else {
+                                    } else {
                                         Reflection()
                                     }
-                                    
-//                                    Reflection()
                                 }
                             }
                         }
@@ -82,13 +77,15 @@ struct DailyTasks: View {
                             .foregroundStyle(.white)
                     }
 
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button(action: {
-                            showAddTask = true
-                        }) {
-                            Image(systemName: "plus")
-                                .foregroundStyle(.white)
-                                .fontWeight(.bold)
+                    if toolbarMessage == "Tarefas" {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button(action: {
+                                showAddTask = true
+                            }) {
+                                Image(systemName: "plus")
+                                    .foregroundStyle(.white)
+                                    .fontWeight(.bold)
+                            }
                         }
                     }
                 }
@@ -112,8 +109,6 @@ struct DailyTasks: View {
         }
     }
 }
-
-
 
 #Preview {
     let calendar = Calendar.current

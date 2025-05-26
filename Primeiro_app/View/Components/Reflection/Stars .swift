@@ -8,21 +8,20 @@
 import SwiftUI
 
 struct Stars_: View {
-    
     @Binding var grade: Int
-    
+
     var body: some View {
         ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
-            
+
             VStack(alignment: .leading) {
                 Text("Avalie seu dia")
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.leading, 16)
                     .padding(.top, 16)
-                
+
                 HStack {
                     Spacer()
                     ForEach(0..<5, id: \.self) { index in
@@ -43,8 +42,3 @@ struct Stars_: View {
     }
 }
 
-
-#Preview {
-    @State var grade = 3
-    return Stars_(grade: $grade)
-}

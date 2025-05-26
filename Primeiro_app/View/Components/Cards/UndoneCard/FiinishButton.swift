@@ -12,8 +12,8 @@ struct FinishButton: View {
     var utils = TimeUtils()
     
     @Binding var updateTrigger: UUID
-    @Binding var task: TaskModel
-    
+    @Bindable var task: TaskModel
+
     var hourString: String {
         utils.formatDate(date: task.hour)
     }
@@ -21,11 +21,11 @@ struct FinishButton: View {
     var durationString: String {
         utils.secondsToHoursMinutesSeconds(Int(task.duration))
     }
-    
+
     var body: some View {
         Button {
             task.done = true
-            updateTrigger = UUID() // força a atualização da tela
+            updateTrigger = UUID()
             print("Foi")
         } label: {
             ZStack {
@@ -38,7 +38,7 @@ struct FinishButton: View {
                             .foregroundStyle(.white)
                     )
                     .padding(.vertical, 5)
-                
+
                 Text("Finalizar")
                     .foregroundStyle(.white)
                     .font(.system(size: 10))
@@ -52,3 +52,4 @@ struct FinishButton: View {
         }
     }
 }
+

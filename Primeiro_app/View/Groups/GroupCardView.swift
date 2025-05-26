@@ -29,7 +29,7 @@ struct GroupCardView: View {
                     .frame(height: 1)
                     .foregroundColor(.white.opacity(0.3))
                 
-                Text("\(group.description)")
+                Text("\(group.details)")
                     .foregroundStyle(.white)
                     .font(.caption)
                     .padding(.top, 8)

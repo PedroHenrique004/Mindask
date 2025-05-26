@@ -1,14 +1,6 @@
-//
-//  ReflectionModel.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 21/05/25.
-//
-
 import Foundation
 
 public class ReflectionModel: ObservableObject, Identifiable, CustomStringConvertible {
-    
     @Published public var id: UUID
     @Published public var grade: Int
     @Published public var dailyPhrase: String
@@ -27,11 +19,10 @@ public class ReflectionModel: ObservableObject, Identifiable, CustomStringConver
         self.id = id
         self.grade = grade
         self.reflection = reflection
-        
+
         let dateComponents = calendar.dateComponents([.year, .month, .day], from: createdTo)
         self.createdTo = calendar.date(from: dateComponents) ?? createdTo
     }
-
 
     public var description: String {
         return """
@@ -41,7 +32,7 @@ public class ReflectionModel: ObservableObject, Identifiable, CustomStringConver
         Data: \(formattedDate)
         """
     }
-    
+
     private var formattedDate: String {
         let formatter = DateFormatter()
         formatter.dateStyle = .short
