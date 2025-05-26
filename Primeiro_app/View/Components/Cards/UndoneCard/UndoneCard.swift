@@ -23,6 +23,7 @@ struct UndoneCard: View {
     }
 
     var body: some View {
+        
         VStack {
             VStack(alignment: .leading) {
                 CardTitle(task: task)

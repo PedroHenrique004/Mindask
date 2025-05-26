@@ -54,7 +54,9 @@ struct GroupView: View {
                     showCreateGroup: $showCreateGroup,
                     showGroupView: $showGroupView
                 )
+                .presentationDragIndicator(.visible)
             }
+            
         }
     }
 }

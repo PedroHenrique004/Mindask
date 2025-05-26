@@ -15,14 +15,14 @@ struct Quote: View {
         ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
-            
+
             VStack(alignment: .leading) {
                 Text("Frase do dia")
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.leading, 16)
                     .padding(.top, 16)
-                
+
                 ZStack(alignment: .leading) {
                     TextField("", text: $quote)
                         .foregroundColor(.white)
@@ -35,7 +35,7 @@ struct Quote: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 16)
                         .padding(.bottom, 16)
-                    
+
                     if quote.isEmpty {
                         Text("Resuma seu dia em uma frase")
                             .foregroundColor(.customLightGray)
@@ -47,7 +47,6 @@ struct Quote: View {
         }
     }
 }
-
 
 #Preview {
     @State var quote = "Hoje foi um dia incrível!"

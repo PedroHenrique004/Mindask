@@ -1,11 +1,20 @@
-import Foundation
+//
+//  ReflectionModel.swift
+//  Primeiro_app
+//
+//  Created by Pedro Santos on 26/05/25.
+//
 
-public class ReflectionModel: ObservableObject, Identifiable, CustomStringConvertible {
-    @Published public var id: UUID
-    @Published public var grade: Int
-    @Published public var dailyPhrase: String
-    @Published public var reflection: String
-    @Published public var createdTo: Date
+import Foundation
+import SwiftData
+
+@Model
+public class ReflectionModel: Identifiable {
+    @Attribute(.unique) public var id: UUID
+    public var grade: Int
+    public var dailyPhrase: String
+    public var reflection: String
+    public var createdTo: Date
 
     public init(
         dailyPhrase: String,
@@ -33,7 +42,7 @@ public class ReflectionModel: ObservableObject, Identifiable, CustomStringConver
         """
     }
 
-    private var formattedDate: String {
+    public var formattedDate: String {
         let formatter = DateFormatter()
         formatter.dateStyle = .short
         return formatter.string(from: createdTo)

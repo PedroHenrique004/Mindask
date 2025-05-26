@@ -16,17 +16,14 @@ struct CreateGroup: View {
     @State private var repeatWeekly: Bool = false
     @State private var scheduledDays: [WeekDay] = []
 
+    @State private var showValidationAlert = false
+
     @Binding var showCreateGroup: Bool
     @Binding var showGroupView: Bool
 
     func salvar() {
-        guard !groupNameText.trimmingCharacters(in: .whitespaces).isEmpty else {
-            print("Erro: O nome do grupo não pode estar vazio.")
-            return
-        }
-
-        guard !groupDescriptionText.trimmingCharacters(in: .whitespaces).isEmpty else {
-            print("Erro: A descrição do grupo não pode estar vazia.")
+        guard isValidGroup() else {
+            showValidationAlert = true
             return
         }
 
@@ -48,6 +45,11 @@ struct CreateGroup: View {
 
         showCreateGroup = false
         showGroupView = true
+    }
+
+    private func isValidGroup() -> Bool {
+        return !groupNameText.trimmingCharacters(in: .whitespaces).isEmpty &&
+               !groupDescriptionText.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
     var body: some View {
@@ -86,6 +88,9 @@ struct CreateGroup: View {
                     Spacer()
 
                     CustomButton(buttonMensage: "Criar novo grupo", action: salvar)
+                        .alert("Por favor, preencha todos os campos antes de criar o grupo.", isPresented: $showValidationAlert) {
+                            Button("OK", role: .cancel) { }
+                        }
                 }
             }
         }
@@ -107,5 +112,3 @@ struct CreateGroupPreviewWrapper: View {
         )
     }
 }
-
-

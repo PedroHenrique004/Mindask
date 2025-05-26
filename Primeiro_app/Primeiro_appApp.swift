@@ -14,6 +14,6 @@ struct Primeiro_appApp: App {
         WindowGroup {
             TabBar()
         }
-        .modelContainer(for: [GroupModel.self, TaskModel.self])
+        .modelContainer(for: [GroupModel.self, TaskModel.self, ReflectionModel.self])
     }
 }

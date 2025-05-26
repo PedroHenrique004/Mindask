@@ -11,6 +11,7 @@ struct NewTask: View {
     @State private var duration: TimeInterval = 0
     @State private var selectedGroup: GroupModel? = nil
     @State private var showGroupView = false
+    @State private var showValidationAlert = false
     @State var isPresented: Bool
 
     var body: some View {
@@ -51,25 +52,32 @@ struct NewTask: View {
                 Spacer()
 
                 CustomButton(buttonMensage: "Salvar") {
-                    let novaTarefa = TaskModel(
-                        name: taskName,
-                        hour: taskHour,
-                        duration: duration,
-                        isImportant: isImportant,
-                        done: false,
-                        group: selectedGroup,
-                        createdTo: Date()
-                    )
+                    if isValidTask() {
+                        let novaTarefa = TaskModel(
+                            name: taskName,
+                            hour: taskHour,
+                            duration: duration,
+                            isImportant: isImportant,
+                            done: false,
+                            group: selectedGroup,
+                            createdTo: Date()
+                        )
 
-                    modelContext.insert(novaTarefa)
+                        modelContext.insert(novaTarefa)
 
-                    do {
-                        try modelContext.save()
-                    } catch {
-                        print("Erro ao salvar a tarefa: \(error.localizedDescription)")
+                        do {
+                            try modelContext.save()
+                        } catch {
+                            print("Erro ao salvar a tarefa: \(error.localizedDescription)")
+                        }
+
+                        showAddTask = false
+                    } else {
+                        showValidationAlert = true
                     }
-
-                    showAddTask = false
+                }
+                .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
+                    Button("OK", role: .cancel) { }
                 }
             }
 
@@ -109,6 +117,10 @@ struct NewTask: View {
             }
         }
     }
+
+    private func isValidTask() -> Bool {
+        return !taskName.trimmingCharacters(in: .whitespaces).isEmpty && duration > 0
+    }
 }
 
 #Preview {
@@ -118,4 +130,3 @@ struct NewTask: View {
         NewTask(showAddTask: .constant(true), isPresented: isPresented)
     }
 }
-

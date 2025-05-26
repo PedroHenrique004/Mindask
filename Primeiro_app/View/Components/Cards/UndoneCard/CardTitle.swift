@@ -20,7 +20,7 @@ struct CardTitle: View {
                 .font(.headline)
                 .fontWeight(.semibold)
         }
-        .padding([.top , .horizontal], 16)
+        .padding(.horizontal, 16)
 
         Rectangle()
             .frame(height: 1)
