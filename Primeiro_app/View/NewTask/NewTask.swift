@@ -11,6 +11,7 @@ struct NewTask: View {
     @State private var duration: TimeInterval = 0
     @State private var selectedGroup: GroupModel? = nil
     @State private var showGroupView = false
+    @State private var showCreateGroup = false
     @State private var showValidationAlert = false
     @State var isPresented: Bool
 
@@ -18,35 +19,55 @@ struct NewTask: View {
         ZStack(alignment: .topLeading) {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {  // <== Define alinhamento e espaçamento consistente
-                    TaskName(taskName: $taskName)
-                    
-                    Importance(isImportant: $isImportant)
-                    
-                    TaskHour(horarioSelecionado: $taskHour)
-                    
-                    TaskDuration(duration: $duration)
-                    
-                    VStack {
-                        HStack {
-                            Text("Seus grupos")
-                            Spacer()
-                            Button {
-                                isPresented.toggle()
-                            } label: {
-                                Image(systemName: "info.circle")
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        TaskName(taskName: $taskName)
+                        Importance(isImportant: $isImportant)
+                        TaskHour(horarioSelecionado: $taskHour)
+                        TaskDuration(duration: $duration)
+
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text("Seus grupos")
+                                    .foregroundStyle(.white)
+                                    .fontWeight(.bold)
+                                    .font(.title2)
+                                    .padding(.bottom, 8)
+
+                                Spacer()
+
+                                Button {
+                                    isPresented.toggle()
+                                } label: {
+                                    Image(systemName: "info.circle")
+                                        .foregroundStyle(.white)
+                                }
                             }
+                            .padding(.horizontal, 24)
+
+                            TaskGroup(
+                                showGroupView: $showGroupView,
+                                showAddTask: $showAddTask,
+                                selectedGroup: $selectedGroup
+                            )
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .foregroundStyle(.white)
-                        .padding(.vertical, 8)
-                        .fontWeight(.bold)
-                        .font(.title2)
-
-                        TaskGroup(showGroupView: $showGroupView, showAddTask: $showAddTask, selectedGroup: $selectedGroup)
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 24)
+                }
+                .scrollDismissesKeyboard(.interactively)
 
-                    Spacer(minLength: 0)
+                VStack(spacing: 12) {
+                    Button(action: {
+                        showGroupView = true
+                    }) {
+                        Text("ver meus grupos")
+                            .underline()
+                            .foregroundStyle(.white)
+                            .font(.body)
+                    }
 
                     CustomButton(buttonMensage: "Salvar") {
                         if isValidTask() {
@@ -77,12 +98,8 @@ struct NewTask: View {
                         Button("OK", role: .cancel) { }
                     }
                 }
-                .padding(.horizontal, 16)  // <== Padding aplicado no VStack, não individualmente
-                .padding(.top, 24)
+                .padding()
             }
-            .scrollDismissesKeyboard(.interactively)
-
-
 
             CustomAlert(
                 isPresented: $isPresented,
@@ -104,20 +121,25 @@ struct NewTask: View {
                         .font(.title3)
                 }
             }
-
             ToolbarItem(placement: .principal) {
                 Text("Adicionar tarefa")
                     .font(.title2)
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
             }
-
             ToolbarItem(placement: .navigationBarLeading) {
                 Text("15/05")
                     .font(.title3)
                     .fontWeight(.light)
                     .foregroundStyle(.white)
             }
+        }
+        .sheet(isPresented: $showGroupView) {
+            GroupView(
+                showGroupView: $showGroupView,
+                showAddTask: $showAddTask,
+                showCreateGroup: $showCreateGroup
+            )
         }
     }
 

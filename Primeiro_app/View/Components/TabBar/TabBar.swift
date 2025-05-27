@@ -30,7 +30,7 @@ struct TabBar: View {
                     }
                     .tag(1)
                 
-                Week()
+                WeekList()
                     .tabItem {
                         Image(systemName: "7.square")
                         Text("Semana")

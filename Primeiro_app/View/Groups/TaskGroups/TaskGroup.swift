@@ -25,7 +25,6 @@ struct TaskGroup: View {
                 if groups.isEmpty {
                     Text("Você ainda não criou nenhum grupo")
                         .foregroundStyle(.white)
-                        .padding(.leading, 24)
                         .padding(.top, 8)
                         .font(.caption)
                 } else {
@@ -47,34 +46,18 @@ struct TaskGroup: View {
                                 Text(group.name)
                                     .foregroundStyle(.white)
                                     .font(.caption)
-
-                                Spacer()
                             }
                             .contentShape(Rectangle())
                             .onTapGesture {
                                 selectedGroup = group
                             }
-                            .padding(.leading, 24)
                         }
                     }
                 }
-
-                Spacer()
-
-                HStack {
-                    Spacer()
-
-                    Button {
-                        showGroups = true
-                    } label: {
-                        Text("ver meus grupos")
-                            .underline()
-                            .foregroundStyle(.white)
-                    }
-
-                    Spacer()
-                }
             }
+            .padding(.horizontal, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
             .fullScreenCover(isPresented: $showGroups) {
                 GroupView(
                     showGroupView: $showGroups,
@@ -97,4 +80,3 @@ struct TaskGroup: View {
         selectedGroup: $selectedGroup
     )
 }
-

@@ -2,6 +2,8 @@ import SwiftUI
 import SwiftData
 
 struct GroupView: View {
+    @Environment(\.modelContext) private var modelContext  // necessário para deletar
+
     @Binding var showGroupView: Bool
     @Binding var showAddTask: Bool
     @Binding var showCreateGroup: Bool
@@ -34,19 +36,22 @@ struct GroupView: View {
 
                         Spacer()
 
-                        Image(systemName: "plus")
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .font(.title2)
-                            .onTapGesture {
-                                showCreateGroup = true
-                            }
+                        Button(action: {
+                            showCreateGroup = true
+                        }) {
+                            Image(systemName: "plus")
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .font(.title2)
+                        }
                     }
                     .padding(.top, 16)
                     .padding(.horizontal, 16)
 
-                    GroupsListView(groups: groups)
-                        .padding(.top, 16)
+                    GroupsListView(groups: groups) { group in
+                        deleteGroup(group)
+                    }
+                    .padding(.top, 16)
                 }
             }
             .sheet(isPresented: $showCreateGroup) {
@@ -56,21 +61,15 @@ struct GroupView: View {
                 )
                 .presentationDragIndicator(.visible)
             }
-            
+        }
+    }
+
+    private func deleteGroup(_ group: GroupModel) {
+        modelContext.delete(group)
+        do {
+            try modelContext.save()
+        } catch {
+            print("Erro ao deletar grupo: \(error.localizedDescription)")
         }
     }
 }
-
-#Preview {
-    @State var showGroupView = false
-    @State var showAddTask = false
-    @State var showCreateGroup = false
-
-    GroupView(
-        showGroupView: $showGroupView,
-        showAddTask: $showAddTask,
-        showCreateGroup: $showCreateGroup
-    )
-}
-
-

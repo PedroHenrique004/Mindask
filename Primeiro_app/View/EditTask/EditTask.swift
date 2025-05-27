@@ -1,15 +1,9 @@
-//
-//  EditTask.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 26/05/25.
-//
-
 import SwiftUI
 import SwiftData
 
 struct EditTask: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
 
     @Bindable var task: TaskModel
 
@@ -19,7 +13,9 @@ struct EditTask: View {
     @State private var duration: TimeInterval
     @State private var selectedGroup: GroupModel?
     @State private var showGroupView = false
+    @State private var showCreateGroup = false  // ✅ ADICIONADO
     @State private var showValidationAlert = false
+    @State private var showDeleteAlert = false
     @State var isPresented: Bool = false
 
     init(task: TaskModel) {
@@ -35,39 +31,55 @@ struct EditTask: View {
         ZStack(alignment: .topLeading) {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            ScrollView {
-                VStack {
-                    VStack(alignment: .leading) {
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
                         TaskName(taskName: $taskName)
-
                         Importance(isImportant: $isImportant)
-
                         TaskHour(horarioSelecionado: $taskHour)
-
                         TaskDuration(duration: $duration)
 
-                        VStack {
+                        VStack(alignment: .leading, spacing: 8) {
                             HStack {
                                 Text("Seus grupos")
+                                    .foregroundStyle(.white)
+                                    .fontWeight(.bold)
+                                    .font(.title2)
+                                    .padding(.bottom, 16)
+
                                 Spacer()
+
                                 Button {
                                     isPresented.toggle()
                                 } label: {
                                     Image(systemName: "info.circle")
+                                        .foregroundStyle(.white)
                                 }
                             }
-                            .foregroundStyle(.white)
                             .padding(.horizontal, 24)
-                            .fontWeight(.bold)
-                            .font(.title2)
 
-                            TaskGroup(showGroupView: $showGroupView, showAddTask: .constant(false), selectedGroup: $selectedGroup)
+                            TaskGroup(
+                                showGroupView: $showGroupView,
+                                showAddTask: .constant(false),
+                                selectedGroup: $selectedGroup
+                            )
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     }
-                    .padding(.top, 24)
                     .padding(.horizontal, 16)
+                    .padding(.top, 24)
+                }
+                .scrollDismissesKeyboard(.interactively)
 
-                    Spacer()
+                VStack(spacing: 12) {
+                    Button(action: {
+                        showGroupView = true
+                    }) {
+                        Text("ver meus grupos")
+                            .underline()
+                            .foregroundStyle(.white)
+                            .font(.body)
+                    }
 
                     CustomButton(buttonMensage: "Salvar Alterações") {
                         if isValidTask() {
@@ -85,7 +97,7 @@ struct EditTask: View {
                         Button("OK", role: .cancel) { }
                     }
                 }
-                .scrollDismissesKeyboard(.interactively) 
+                .padding()
             }
 
             CustomAlert(
@@ -99,29 +111,60 @@ struct EditTask: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark.circle")
-                        .foregroundStyle(.white)
-                        .fontWeight(.light)
-                        .font(.title3)
+                HStack {
+                    Button {
+                        showDeleteAlert = true
+                    } label: {
+                        Image(systemName: "trash")
+                            .foregroundStyle(.white)
+                            .font(.title3)
+                            .fontWeight(.light)
+                    }
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark.circle")
+                            .foregroundStyle(.white)
+                            .fontWeight(.light)
+                            .font(.title3)
+                    }
                 }
             }
-
             ToolbarItem(placement: .principal) {
                 Text("Editar tarefa")
                     .font(.title2)
                     .fontWeight(.bold)
                     .foregroundStyle(.white)
             }
-
             ToolbarItem(placement: .navigationBarLeading) {
                 Text("15/05")
                     .font(.title3)
                     .fontWeight(.light)
                     .foregroundStyle(.white)
             }
+        }
+        .alert("Tem certeza que deseja excluir esta tarefa?", isPresented: $showDeleteAlert) {
+            Button("Cancelar", role: .cancel) { }
+            Button("Excluir", role: .destructive) {
+                deleteTask()
+            }
+        }
+        .sheet(isPresented: $showGroupView) {
+            GroupView(
+                showGroupView: $showGroupView,
+                showAddTask: .constant(false),
+                showCreateGroup: $showCreateGroup  // ✅ corrigido
+            )
+        }
+    }
+
+    private func deleteTask() {
+        modelContext.delete(task)
+        do {
+            try modelContext.save()
+            dismiss()
+        } catch {
+            print("Erro ao deletar tarefa: \(error.localizedDescription)")
         }
     }
 

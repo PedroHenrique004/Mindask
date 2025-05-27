@@ -19,7 +19,7 @@ struct TaskName: View {
                 .padding(.bottom, -8)
                 .padding(.top, 16)
 
-            TextField("Resuma seu dia em uma frase", text: $taskName)
+            TextField("Escolha o nome da sua terefa", text: $taskName)
                 .foregroundColor(.white)
                 .font(.body)
                 .padding()

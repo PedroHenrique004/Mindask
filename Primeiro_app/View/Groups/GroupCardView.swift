@@ -3,7 +3,10 @@ import SwiftUI
 struct GroupCardView: View {
     
     var group: GroupModel
-    
+    var onDelete: () -> Void
+
+    @State private var showDeleteAlert = false
+
     var body: some View {
         ZStack {
             Color.black.edgesIgnoringSafeArea(.all)
@@ -19,8 +22,13 @@ struct GroupCardView: View {
                     HStack {
                         Image(systemName: "pencil")
                             .foregroundStyle(.white)
-                        Image(systemName: "trash")
-                            .foregroundStyle(.white)
+                        
+                        Button(action: {
+                            showDeleteAlert = true
+                        }) {
+                            Image(systemName: "trash")
+                                .foregroundStyle(.white)
+                        }
                     }
                 }
                 .padding(.top, 16)
@@ -36,7 +44,6 @@ struct GroupCardView: View {
                 
                 HStack {
                     ForEach(WeekDay.allCases, id: \.self) { day in
-                        
                         Spacer()
                         
                         ZStack {
@@ -69,6 +76,12 @@ struct GroupCardView: View {
             .padding(.horizontal, 16)
             .background(Color.customGray)
             .cornerRadius(12)
+            .alert("Tem certeza que deseja excluir este grupo?", isPresented: $showDeleteAlert) {
+                Button("Cancelar", role: .cancel) { }
+                Button("Excluir", role: .destructive) {
+                    onDelete()  
+                }
+            }
         }
     }
 }
