@@ -15,6 +15,9 @@ struct NewTask: View {
     @State private var showValidationAlert = false
     @State var isPresented: Bool
 
+    var utils = TimeUtils()
+    var referenceDate: Date = Date()
+
     var body: some View {
         ZStack(alignment: .topLeading) {
             Color.black.edgesIgnoringSafeArea(.all)
@@ -128,7 +131,7 @@ struct NewTask: View {
                     .foregroundStyle(.white)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Text("15/05")
+                Text("\(utils.formatDateDay(date: referenceDate))")
                     .font(.title3)
                     .fontWeight(.light)
                     .foregroundStyle(.white)

@@ -10,7 +10,7 @@ import SwiftUI
 struct WeekCard: View {
     
     var dayName: String
-    var date: String  // formato: "dd/MM"
+    var date: String
     var reflection: ReflectionModel?
     
     var utils = TimeUtils()

@@ -40,7 +40,7 @@ struct CardTitle: View {
         }
         .sheet(isPresented: $showEditTask) {
             NavigationStack {
-                EditTask(task: task)
+                EditTask(task: task, referenceDate: task.createdTo)
             }
         }
     }

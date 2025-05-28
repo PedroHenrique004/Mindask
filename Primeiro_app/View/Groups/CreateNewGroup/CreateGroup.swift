@@ -1,10 +1,3 @@
-//
-//  CreateGroup.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 23/05/25.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -82,6 +75,7 @@ struct CreateGroup: View {
                         GroupName(groupNameText: $groupNameText)
                         GroupDescription(groupDescriptionText: $groupDescriptionText)
                         GroupDays(scheduledDays: $scheduledDays)
+                        GroupEveryWeek(repeatEveryWeek: $repeatWeekly)
                     }
 
                     Spacer()

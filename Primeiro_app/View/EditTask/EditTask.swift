@@ -13,13 +13,17 @@ struct EditTask: View {
     @State private var duration: TimeInterval
     @State private var selectedGroup: GroupModel?
     @State private var showGroupView = false
-    @State private var showCreateGroup = false  // ✅ ADICIONADO
+    @State private var showCreateGroup = false
     @State private var showValidationAlert = false
     @State private var showDeleteAlert = false
     @State var isPresented: Bool = false
 
-    init(task: TaskModel) {
+    var referenceDate: Date
+    var utils = TimeUtils()
+
+    init(task: TaskModel, referenceDate: Date) {
         self._task = Bindable(wrappedValue: task)
+        self.referenceDate = referenceDate
         _taskName = State(initialValue: task.name)
         _isImportant = State(initialValue: task.isImportant)
         _taskHour = State(initialValue: task.hour)
@@ -137,7 +141,7 @@ struct EditTask: View {
                     .foregroundStyle(.white)
             }
             ToolbarItem(placement: .navigationBarLeading) {
-                Text("15/05")
+                Text("\(utils.formatDateDay(date: referenceDate))")
                     .font(.title3)
                     .fontWeight(.light)
                     .foregroundStyle(.white)
@@ -153,7 +157,7 @@ struct EditTask: View {
             GroupView(
                 showGroupView: $showGroupView,
                 showAddTask: .constant(false),
-                showCreateGroup: $showCreateGroup  // ✅ corrigido
+                showCreateGroup: $showCreateGroup
             )
         }
     }
@@ -176,6 +180,6 @@ struct EditTask: View {
 #Preview {
     let task = TaskModel(name: "Exemplo", hour: Date(), duration: 3600, isImportant: true, done: false)
     NavigationStack {
-        EditTask(task: task)
+        EditTask(task: task, referenceDate: Date())
     }
 }
