@@ -102,7 +102,7 @@ struct DailyTasks: View {
                             TasksView(referenceDate: referenceDate)
                         } else {
                             if referenceDate > Date() {
-                                EmptyView() // Bloqueado pelo Picker
+                                EmptyView()
                             } else {
                                 if let reflection = reflectionForDate {
                                     Reflection(
@@ -112,7 +112,7 @@ struct DailyTasks: View {
                                     )
                                     .id(updateTrigger)
                                 } else {
-                                    CreateLink(showCreateReflection: $showCreateReflection)
+                                    CreateLink(showCreateReflection: $showCreateReflection, referenceDate: referenceDate)
                                         .id(updateTrigger)
                                 }
                             }
