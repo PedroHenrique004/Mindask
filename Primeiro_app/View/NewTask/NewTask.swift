@@ -74,17 +74,39 @@ struct NewTask: View {
 
                     CustomButton(buttonMensage: "Salvar") {
                         if isValidTask() {
-                            let novaTarefa = TaskModel(
-                                name: taskName,
-                                hour: taskHour,
-                                duration: duration,
-                                isImportant: isImportant,
-                                done: false,
-                                group: selectedGroup,
-                                createdTo: Date()
-                            )
+                            let calendar = Calendar.current
+                            let today = calendar.startOfDay(for: Date())
 
-                            modelContext.insert(novaTarefa)
+                            if let group = selectedGroup {
+                                for offset in 0..<7 {
+                                    guard let futureDate = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+                                    let weekday = calendar.component(.weekday, from: futureDate)
+
+                                    if group.scheduledDays.contains(where: { utils.weekDayToInt($0) == weekday }) {
+                                        let newTask = TaskModel(
+                                            name: taskName,
+                                            hour: taskHour,
+                                            duration: duration,
+                                            isImportant: isImportant,
+                                            done: false,
+                                            group: group,
+                                            createdTo: futureDate
+                                        )
+                                        modelContext.insert(newTask)
+                                    }
+                                }
+                            } else {
+                                let singleTask = TaskModel(
+                                    name: taskName,
+                                    hour: taskHour,
+                                    duration: duration,
+                                    isImportant: isImportant,
+                                    done: false,
+                                    group: nil,
+                                    createdTo: Date()
+                                )
+                                modelContext.insert(singleTask)
+                            }
 
                             do {
                                 try modelContext.save()
@@ -148,13 +170,5 @@ struct NewTask: View {
 
     private func isValidTask() -> Bool {
         return !taskName.trimmingCharacters(in: .whitespaces).isEmpty && duration > 0
-    }
-}
-
-#Preview {
-    @State var isPresented = false
-
-    NavigationStack {
-        NewTask(showAddTask: .constant(true), isPresented: isPresented)
     }
 }

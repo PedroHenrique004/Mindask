@@ -19,6 +19,8 @@ struct DailyTasks: View {
     @Environment(\.modelContext) private var modelContext
     @State private var reflections: [ReflectionModel] = []
 
+    var utils = TimeUtils()
+
     init(selectedTabIndex: Binding<Int>, referenceDate: Date = Date()) {
         self._selectedTabIndex = selectedTabIndex
         self.referenceDate = referenceDate
@@ -133,7 +135,10 @@ struct DailyTasks: View {
             }
         }
         .id(updateTrigger)
-        .onAppear(perform: loadReflections)
+        .onAppear {
+            loadReflections()
+            utils.generateWeeklyTasksIfNeeded(modelContext: modelContext)
+        }
         .onChange(of: updateTrigger) { _ in
             loadReflections()
         }
@@ -148,8 +153,4 @@ struct DailyTasks: View {
         default: return "Bem-vindo"
         }
     }
-}
-
-#Preview {
-    DailyTasks(selectedTabIndex: .constant(1), referenceDate: Date())
 }
