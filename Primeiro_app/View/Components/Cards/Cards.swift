@@ -1,3 +1,10 @@
+//
+//  Cards.swift
+//  Primeiro_app
+//
+//  Created by Pedro Santos on 13/05/25.
+//
+
 import SwiftUI
 
 struct Cards: View {
@@ -27,7 +34,7 @@ struct Cards: View {
                     }
                 }
             }
-            .id(updateTrigger)
+            .id(updateTrigger) 
         }
     }
 }

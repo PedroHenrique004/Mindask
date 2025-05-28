@@ -82,7 +82,6 @@ struct CreateGroup: View {
                         GroupName(groupNameText: $groupNameText)
                         GroupDescription(groupDescriptionText: $groupDescriptionText)
                         GroupDays(scheduledDays: $scheduledDays)
-                        GroupEveryWeek(repeatEveryWeek: $repeatWeekly)
                     }
 
                     Spacer()

@@ -5,12 +5,13 @@
 //  Created by Pedro Santos on 13/05/25.
 //
 
-import SwiftData
 import SwiftUI
+import SwiftData
 
 struct UndoneCard: View {
+    
     var utils = TimeUtils()
-
+    
     @Bindable var task: TaskModel
     @Binding var updateTrigger: UUID
 
@@ -23,7 +24,6 @@ struct UndoneCard: View {
     }
 
     var body: some View {
-        
         VStack {
             VStack(alignment: .leading) {
                 CardTitle(task: task)

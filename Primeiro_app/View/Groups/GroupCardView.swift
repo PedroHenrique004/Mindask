@@ -81,7 +81,10 @@ struct GroupCardView: View {
                 Button("Excluir", role: .destructive) {
                     onDelete()  
                 }
+            } message: {
+                Text("TODAS as tarefas desse grupo serão excluídas também")
             }
+            
         }
     }
 }
