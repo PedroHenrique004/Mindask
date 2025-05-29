@@ -73,21 +73,36 @@ struct TimeUtils {
                     let weekday = calendar.component(.weekday, from: targetDate)
 
                     if group.scheduledDays.contains(where: { self.weekDayToInt($0) == weekday }) {
-                        let exists = group.tasks.contains { task in
-                            Calendar.current.isDate(task.createdTo, inSameDayAs: targetDate)
+                        let exists = group.tasks.contains {
+                            calendar.isDate($0.createdTo, inSameDayAs: targetDate)
                         }
 
                         if !exists {
+                            let taskHour = baseTask?.hour ?? Date()
+                            let hourComponents = calendar.dateComponents([.hour, .minute], from: taskHour)
+                            var fullDateComponents = calendar.dateComponents([.year, .month, .day], from: targetDate)
+                            fullDateComponents.hour = hourComponents.hour
+                            fullDateComponents.minute = hourComponents.minute
+                            let finalDate = calendar.date(from: fullDateComponents) ?? targetDate
+
+                            let notificationID = UUID().uuidString
+
                             let task = TaskModel(
                                 name: baseTask?.name ?? "Nova tarefa do grupo \(group.name)",
-                                hour: baseTask?.hour ?? Date(),
+                                hour: finalDate,
                                 duration: baseTask?.duration ?? 3600,
                                 isImportant: baseTask?.isImportant ?? false,
                                 done: false,
                                 group: group,
-                                createdTo: targetDate
+                                createdTo: targetDate,
+                                notificationID: notificationID
                             )
+
                             modelContext.insert(task)
+
+                            if finalDate > Date() {
+                                taskNotification(for: finalDate, name: task.name, id: notificationID)
+                            }
                         }
                     }
                 }
@@ -99,4 +114,5 @@ struct TimeUtils {
             print("❌ Erro ao gerar tarefas semanais automaticamente: \(error)")
         }
     }
+
 }

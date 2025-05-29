@@ -1,4 +1,3 @@
-
 import SwiftUI
 import SwiftData
 
@@ -77,6 +76,7 @@ struct NewTask: View {
                         fullDateComponents.minute = timeComponents.minute
 
                         let finalDate = calendar.date(from: fullDateComponents) ?? referenceDate
+                        let notificationID = UUID().uuidString
 
                         let newTask = TaskModel(
                             name: taskName,
@@ -85,12 +85,15 @@ struct NewTask: View {
                             isImportant: isImportant,
                             done: false,
                             group: selectedGroup,
-                            createdTo: referenceDate
+                            createdTo: referenceDate,
+                            notificationID: notificationID
                         )
 
                         modelContext.insert(newTask)
                         try? modelContext.save()
                         showAddTask = false
+
+                        taskNotification(for: finalDate, name: taskName, id: notificationID)
                     }
                 }
                 .padding(.horizontal, 16)

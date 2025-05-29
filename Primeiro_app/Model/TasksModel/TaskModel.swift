@@ -17,6 +17,7 @@ public class TaskModel {
     public var isImportant: Bool
     public var done: Bool
     public var createdTo: Date
+    public var notificationID: String?
 
     @Relationship(inverse: \GroupModel.tasks)
     public var group: GroupModel?
@@ -29,13 +30,13 @@ public class TaskModel {
         isImportant: Bool,
         done: Bool,
         group: GroupModel? = nil,
-        createdTo: Date = Date()
+        createdTo: Date = Date(),
+        notificationID: String? = nil
     ) {
         self.id = id
         self.name = name
         
         let calendar = Calendar.current
-        
         let hourComponents = calendar.dateComponents([.hour, .minute, .second], from: hour)
         self.hour = calendar.date(from: hourComponents) ?? hour
         
@@ -46,6 +47,6 @@ public class TaskModel {
         
         let dateComponents = calendar.dateComponents([.year, .month, .day], from: createdTo)
         self.createdTo = calendar.date(from: dateComponents) ?? createdTo
+        self.notificationID = notificationID 
     }
 }
-

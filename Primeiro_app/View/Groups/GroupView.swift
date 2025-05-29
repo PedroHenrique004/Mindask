@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct GroupView: View {
-    @Environment(\.modelContext) private var modelContext  // necessário para deletar
+    @Environment(\.modelContext) private var modelContext
 
     @Binding var showGroupView: Bool
     @Binding var showAddTask: Bool
@@ -65,6 +65,13 @@ struct GroupView: View {
     }
 
     private func deleteGroup(_ group: GroupModel) {
+        
+        for task in group.tasks {
+            if let id = task.notificationID {
+                cancelTaskNotification(id: id)
+            }
+        }
+
         modelContext.delete(group)
         do {
             try modelContext.save()

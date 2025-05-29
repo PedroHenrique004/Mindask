@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 struct EditTask: View {
     @Environment(\.dismiss) private var dismiss
@@ -92,7 +93,6 @@ struct EditTask: View {
                             task.duration = duration
                             task.group = selectedGroup
 
-                            // ✅ Combina referenceDate com nova hora
                             let calendar = Calendar.current
                             let dayComponents = calendar.dateComponents([.year, .month, .day], from: referenceDate)
                             let hourComponents = calendar.dateComponents([.hour, .minute], from: taskHour)
@@ -106,6 +106,16 @@ struct EditTask: View {
 
                             let updatedDate = calendar.date(from: fullComponents) ?? taskHour
                             task.hour = updatedDate
+
+                            // ✅ Cancela notificação anterior
+                            if let oldID = task.notificationID {
+                                cancelTaskNotification(id: oldID)
+                            }
+
+                            // ✅ Gera nova notificação com novo horário
+                            let newID = UUID().uuidString
+                            task.notificationID = newID
+                            taskNotification(for: updatedDate, name: task.name, id: newID)
 
                             dismiss()
                         } else {
@@ -178,6 +188,9 @@ struct EditTask: View {
     }
 
     private func deleteTask() {
+        if let id = task.notificationID {
+            cancelTaskNotification(id: id)
+        }
         modelContext.delete(task)
         do {
             try modelContext.save()
