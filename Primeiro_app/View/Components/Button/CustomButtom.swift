@@ -13,7 +13,7 @@ func savar(){
 
 struct CustomButton: View {
     var buttonMensage: String
-    var action: () -> Void  // <- Adiciona isso
+    var action: () -> Void  
 
     var body: some View {
         ZStack {

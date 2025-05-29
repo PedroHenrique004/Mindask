@@ -14,6 +14,7 @@ public class ReflectionModel: Identifiable {
     public var grade: Int
     public var dailyPhrase: String
     public var reflection: String
+    public var notificationHour: Date? = nil
     public var createdTo: Date
 
     public init(
@@ -21,16 +22,18 @@ public class ReflectionModel: Identifiable {
         id: UUID = UUID(),
         createdTo: Date = Date(),
         grade: Int,
-        reflection: String
+        reflection: String,
+        notificationHour: Date? = nil
     ) {
         let calendar = Calendar.current
+        let justDate = calendar.date(from: calendar.dateComponents([.year, .month, .day], from: createdTo)) ?? createdTo
+
+        self.createdTo = justDate
+        self.notificationHour = notificationHour ?? calendar.date(bySettingHour: 21, minute: 0, second: 0, of: justDate)!
         self.dailyPhrase = dailyPhrase
         self.id = id
         self.grade = grade
         self.reflection = reflection
-
-        let dateComponents = calendar.dateComponents([.year, .month, .day], from: createdTo)
-        self.createdTo = calendar.date(from: dateComponents) ?? createdTo
     }
 
     public var description: String {

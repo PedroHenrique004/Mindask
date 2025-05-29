@@ -112,8 +112,19 @@ struct DailyTasks: View {
                                     )
                                     .id(updateTrigger)
                                 } else {
-                                    CreateLink(showCreateReflection: $showCreateReflection, referenceDate: referenceDate)
-                                        .id(updateTrigger)
+                                    CreateLink(
+                                        showCreateReflection: $showCreateReflection,
+                                        referenceDate: referenceDate,
+                                        reflection: .init(
+                                            dailyPhrase: "",
+                                            createdTo: referenceDate,
+                                            grade: 3,
+                                            reflection: "",
+                                            notificationHour: Date()    
+                                        )
+                                    )
+
+                                    .id(updateTrigger)
                                 }
                             }
                         }

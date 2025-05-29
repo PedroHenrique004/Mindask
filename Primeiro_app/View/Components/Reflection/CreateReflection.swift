@@ -49,11 +49,18 @@ struct CreateReflection: View {
                                 id: UUID(),
                                 createdTo: referenceDate,
                                 grade: grade,
-                                reflection: reflectionText
+                                reflection: reflectionText,
+                                notificationHour: nil // força horário padrão de 21h
                             )
 
                             modelContext.insert(newReflection)
                             try? modelContext.save()
+
+                            reflectionNotification(
+                                for: newReflection.createdTo,
+                                at: newReflection.notificationHour ?? Date(),
+                                id: newReflection.id.uuidString
+                            )
 
                             print("""
                             ✅ Nova reflexão criada com sucesso:
@@ -78,7 +85,9 @@ struct CreateReflection: View {
     }
 
     private func isValidReflection() -> Bool {
-        return grade > 0 && !dailyPhrase.trimmingCharacters(in: .whitespaces).isEmpty && !reflectionText.trimmingCharacters(in: .whitespaces).isEmpty
+        return grade > 0 &&
+               !dailyPhrase.trimmingCharacters(in: .whitespaces).isEmpty &&
+               !reflectionText.trimmingCharacters(in: .whitespaces).isEmpty
     }
 }
 
