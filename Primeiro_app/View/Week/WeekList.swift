@@ -1,3 +1,10 @@
+//
+//  WeekList.swift
+//  Primeiro_app
+//
+//  Created by Pedro Santos
+//
+
 import SwiftUI
 import SwiftData
 
@@ -8,10 +15,9 @@ struct WeekList: View {
 
     var utils = TimeUtils()
 
-    let weekDays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"]
+    let weekDays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sabado"]
 
-    @State private var showDailyTasks = false
-    @State private var selectedDate: Date = Date()
+    @State private var selectedDate: Date? = nil
 
     var weekDates: [Date] {
         let calendar = Calendar.current
@@ -29,7 +35,7 @@ struct WeekList: View {
     var body: some View {
         ZStack {
             Color.black
-                .edgesIgnoringSafeArea(.all)
+                .ignoresSafeArea(.all)
 
             VStack(alignment: .leading, spacing: 16) {
                 ScrollView {
@@ -40,7 +46,6 @@ struct WeekList: View {
                             AnyView(
                                 Button {
                                     selectedDate = date
-                                    showDailyTasks = true
                                 } label: {
                                     if date <= Date() {
                                         WeekCard(
@@ -66,8 +71,17 @@ struct WeekList: View {
             }
             .padding(.top, 32)
         }
-        .sheet(isPresented: $showDailyTasks) {
-            DailyTasks(selectedTabIndex: .constant(0), referenceDate: selectedDate)
+        .sheet(item: $selectedDate) { date in
+            DailyTasks(
+                selectedTabIndex: .constant(0),
+                referenceDate: date
+            )
         }
+    }
+}
+
+extension Date: Identifiable {
+    public var id: TimeInterval {
+        self.timeIntervalSince1970
     }
 }
