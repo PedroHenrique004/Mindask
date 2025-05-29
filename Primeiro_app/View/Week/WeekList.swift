@@ -1,10 +1,3 @@
-//
-//  WeekList.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos
-//
-
 import SwiftUI
 import SwiftData
 
@@ -17,7 +10,9 @@ struct WeekList: View {
 
     let weekDays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sabado"]
 
-    @State private var selectedDate: Date? = nil
+    @State private var selectedDate: Date = Date()
+    @State private var showDailyTasks: Bool = false
+    @State private var reloadTrigger = UUID()
 
     var weekDates: [Date] {
         let calendar = Calendar.current
@@ -37,51 +32,44 @@ struct WeekList: View {
             Color.black
                 .ignoresSafeArea(.all)
 
-            VStack(alignment: .leading, spacing: 16) {
-                ScrollView {
-                    VStack(spacing: 16) {
-                        ForEach(Array(0..<7), id: \.self) { index in
-                            let date = weekDates[index]
+            List {
+                ForEach(Array(0..<7), id: \.self) { index in
+                    let date = weekDates[index]
+                    let dayName = weekDays[index]
 
-                            AnyView(
-                                Button {
-                                    selectedDate = date
-                                } label: {
-                                    if date <= Date() {
-                                        WeekCard(
-                                            dayName: weekDays[index],
-                                            date: utils.formatDateDay(date: date),
-                                            reflection: reflection(for: date)
-                                        )
-                                    } else {
-                                        FutureDay(
-                                            dayName: weekDays[index],
-                                            date: utils.formatDateDay(date: date)
-                                        )
-                                    }
-                                }
-                                .buttonStyle(PlainButtonStyle())
+                    Group {
+                        if date <= Date() {
+                            WeekCard(
+                                dayName: dayName,
+                                date: utils.formatDateDay(date: date),
+                                reflection: reflection(for: date)
+                            )
+                        } else {
+                            FutureDay(
+                                dayName: dayName,
+                                date: utils.formatDateDay(date: date)
                             )
                         }
                     }
-                    .padding(.horizontal)
-                    .padding(.bottom, 32)
+                    .onTapGesture {
+                        selectedDate = date
+                        showDailyTasks = true
+                        reloadTrigger = UUID()
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
-                .foregroundStyle(.white)
             }
-            .padding(.top, 32)
+            .id(reloadTrigger)
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .padding(.top, 16)
         }
-        .sheet(item: $selectedDate) { date in
+        .sheet(isPresented: $showDailyTasks) {
             DailyTasks(
                 selectedTabIndex: .constant(0),
-                referenceDate: date
+                referenceDate: selectedDate
             )
         }
-    }
-}
-
-extension Date: Identifiable {
-    public var id: TimeInterval {
-        self.timeIntervalSince1970
     }
 }
