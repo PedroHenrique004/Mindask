@@ -48,7 +48,7 @@ struct DailyTasks: View {
         do {
             reflections = try modelContext.fetch(descriptor)
         } catch {
-            print("❌ Erro ao buscar reflexões: \(error)")
+            print(" Erro ao buscar reflexões: \(error)")
         }
     }
 

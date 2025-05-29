@@ -1,3 +1,4 @@
+
 import SwiftUI
 import SwiftData
 
@@ -5,7 +6,7 @@ struct NewTask: View {
     @Environment(\.modelContext) private var modelContext
     @Binding var showAddTask: Bool
     @State var isPresented: Bool
-    var referenceDate: Date  // ✅ data recebida do DailyTasks
+    var referenceDate: Date
 
     @State private var taskName: String = ""
     @State private var isImportant: Bool = false
@@ -29,10 +30,12 @@ struct NewTask: View {
                         TaskHour(horarioSelecionado: $taskHour)
                         TaskDuration(duration: $duration)
 
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading) {
                             Text("Grupo")
                                 .foregroundStyle(.white)
                                 .font(.headline)
+                                .padding(.leading, 24)
+                                .padding(.bottom, 16)
 
                             TaskGroup(
                                 showGroupView: $showGroupView,
@@ -44,40 +47,55 @@ struct NewTask: View {
                     .padding()
                 }
 
-                CustomButton(buttonMensage: "Criar tarefa") {
-                    if taskName.trimmingCharacters(in: .whitespaces).isEmpty {
-                        showValidationAlert = true
-                        return
+                Spacer()
+
+                VStack(spacing: 8) {
+                    Button(action: {
+                        showGroupView = true
+                    }) {
+                        Text("Ver meus grupos")
+                            .underline()
+                            .foregroundColor(.white)
+                            .font(.caption)
                     }
-                    let calendar = Calendar.current
-                    let dateComponents = calendar.dateComponents([.year, .month, .day], from: referenceDate)
-                    let timeComponents = calendar.dateComponents([.hour, .minute], from: taskHour)
 
-                    var fullDateComponents = DateComponents()
-                    fullDateComponents.year = dateComponents.year
-                    fullDateComponents.month = dateComponents.month
-                    fullDateComponents.day = dateComponents.day
-                    fullDateComponents.hour = timeComponents.hour
-                    fullDateComponents.minute = timeComponents.minute
+                    CustomButton(buttonMensage: "Criar tarefa") {
+                        if taskName.trimmingCharacters(in: .whitespaces).isEmpty {
+                            showValidationAlert = true
+                            return
+                        }
 
-                    let finalDate = calendar.date(from: fullDateComponents) ?? referenceDate
+                        let calendar = Calendar.current
+                        let dateComponents = calendar.dateComponents([.year, .month, .day], from: referenceDate)
+                        let timeComponents = calendar.dateComponents([.hour, .minute], from: taskHour)
 
-                    let newTask = TaskModel(
-                        name: taskName,
-                        hour: finalDate,
-                        duration: duration,
-                        isImportant: isImportant,
-                        done: false,
-                        group: selectedGroup,
-                        createdTo: referenceDate
-                    )
+                        var fullDateComponents = DateComponents()
+                        fullDateComponents.year = dateComponents.year
+                        fullDateComponents.month = dateComponents.month
+                        fullDateComponents.day = dateComponents.day
+                        fullDateComponents.hour = timeComponents.hour
+                        fullDateComponents.minute = timeComponents.minute
 
-                    modelContext.insert(newTask)
+                        let finalDate = calendar.date(from: fullDateComponents) ?? referenceDate
 
-                    try? modelContext.save()
-                    showAddTask = false
+                        let newTask = TaskModel(
+                            name: taskName,
+                            hour: finalDate,
+                            duration: duration,
+                            isImportant: isImportant,
+                            done: false,
+                            group: selectedGroup,
+                            createdTo: referenceDate
+                        )
+
+                        modelContext.insert(newTask)
+                        try? modelContext.save()
+                        showAddTask = false
+                    }
                 }
-                .padding()
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+                .background(Color.black.ignoresSafeArea(edges: .bottom))
             }
 
             if showValidationAlert {
@@ -91,6 +109,13 @@ struct NewTask: View {
                     }
                 )
             }
+        }
+        .fullScreenCover(isPresented: $showGroupView) {
+            GroupView(
+                showGroupView: $showGroupView,
+                showAddTask: $showAddTask,
+                showCreateGroup: $showCreateGroup
+            )
         }
     }
 }

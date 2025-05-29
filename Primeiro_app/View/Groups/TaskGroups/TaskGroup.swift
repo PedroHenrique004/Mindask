@@ -29,6 +29,28 @@ struct TaskGroup: View {
                         .font(.caption)
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
+                        HStack {
+                            ZStack {
+                                Rectangle()
+                                    .stroke(Color.white, lineWidth: 1)
+                                    .frame(width: 10, height: 10)
+
+                                if selectedGroup == nil {
+                                    Rectangle()
+                                        .fill(Color.customGreen)
+                                        .frame(width: 10, height: 10)
+                                }
+                            }
+
+                            Text("Nenhum grupo")
+                                .foregroundStyle(.white)
+                                .font(.caption)
+                        }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            selectedGroup = nil
+                        }
+
                         ForEach(groups, id: \.id) { group in
                             HStack {
                                 ZStack {
