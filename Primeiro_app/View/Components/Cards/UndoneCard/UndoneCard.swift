@@ -12,6 +12,7 @@ struct UndoneCard: View {
 
     @State private var showBlockedAlert = false
     @State private var showFinishAlert = false
+    @State private var navigateToStartTask = false
 
     var body: some View {
         VStack {
@@ -20,31 +21,23 @@ struct UndoneCard: View {
                 HStack {
                     Duration(task: task)
                     Spacer()
-                    Button {
-                        if isPast {
-                            showBlockedAlert = true
-                        } else {
-                            showFinishAlert = true
-                        }
-                    } label: {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 10)
-                                .frame(width: 120, height: 24)
-                                .foregroundColor(task.isImportant ? Color.customDarkGreen : Color.customDarkGray)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .stroke(style: StrokeStyle(lineWidth: 1))
-                                        .foregroundStyle(.white.opacity(0.5))
-                                )
-                                .padding(.vertical, 5)
 
-                            Text("Finalizar")
-                                .foregroundStyle(.white)
-                                .font(.system(size: 10))
-                                .fontWeight(.thin)
+                    NavigationLink(destination: StartTask(task: task), isActive: $navigateToStartTask) {
+                        Button {
+                            if isPast {
+                                showBlockedAlert = true
+                            } else {
+                                navigateToStartTask = true
+                            }
+                        } label: {
+                            Image(systemName: "play.circle")
+                                .font(.title2)
+                                .foregroundColor(.white)
                         }
+                        .padding(.trailing, 32)
                         .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 4)
                     }
+                    .buttonStyle(PlainButtonStyle())
                     .alert("Finalização bloqueada", isPresented: $showBlockedAlert) {
                         Button("OK", role: .cancel) { }
                     } message: {
@@ -71,3 +64,30 @@ struct UndoneCard: View {
         }
     }
 }
+
+//
+//Button {
+//    if isPast {
+//        showBlockedAlert = true
+//    } else {
+//        showFinishAlert = true
+//    }
+//} label: {
+//    ZStack {
+//        RoundedRectangle(cornerRadius: 10)
+//            .frame(width: 120, height: 24)
+//            .foregroundColor(task.isImportant ? Color.customDarkGreen : Color.customDarkGray)
+//            .overlay(
+//                RoundedRectangle(cornerRadius: 10)
+//                    .stroke(style: StrokeStyle(lineWidth: 1))
+//                    .foregroundStyle(.white.opacity(0.5))
+//            )
+//            .padding(.vertical, 5)
+//
+//        Text("Finalizar")
+//            .foregroundStyle(.white)
+//            .font(.system(size: 10))
+//            .fontWeight(.thin)
+//    }
+//    .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 4)
+//}
