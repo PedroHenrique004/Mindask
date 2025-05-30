@@ -6,45 +6,57 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct StartTask: View {
     var task: TaskModel
-    @Environment(\.dismiss) private var dismiss  // Para voltar à tela anterior
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+
+    @State private var isTimerRunning = false
+    @State private var showCongratsSheet = false
+
+    // duração limitada para o timer
+    var cappedDuration: TimeInterval {
+        return min(task.duration, 900)
+    }
 
     var body: some View {
         ZStack {
-            Color.black.edgesIgnoringSafeArea(.all)
+            Color.black.ignoresSafeArea(.all)
 
             VStack {
                 Spacer()
 
+                Message(taskDuration: task.duration)
+                
                 Text(task.name)
                     .foregroundStyle(.white)
-                    .font(.title2)
+                    .font(.headline)
+                    .padding(.bottom, 16)
+                    
 
                 Spacer()
 
-                Circle()
-                    .fill(Color.customGreen)
-                    .frame(width: 300, height: 300)
+                TaskTimer(
+                    taskDuration: cappedDuration,
+                    isRunning: isTimerRunning,
+                    onFinished: {
+                        task.done = true
+                        try? modelContext.save()
+                        showCongratsSheet = true
+                    }
+                )
 
                 Spacer()
 
-                VStack {
-                    Text("Lembre-se:")
-                        .foregroundStyle(.white)
-                        .font(.title3)
-                        .padding(.bottom, 16)
-
-                    Text("Toda tarefa é importante")
-                        .foregroundStyle(.white)
-                        .font(.title3)
-                        .fontWeight(.bold)
-                }
+                Reminder(taskDuration: task.duration)
 
                 CustomButton(
                     buttonMensage: "Iniciar",
-                    action: { savar() },
+                    action: {
+                        isTimerRunning = true
+                    },
                     color: Color.customGreen
                 )
                 .padding(.bottom, -24)
@@ -52,12 +64,29 @@ struct StartTask: View {
 
                 CustomButton(
                     buttonMensage: "Cancelar",
-                    action: { dismiss() },  // Volta para a tela anterior
+                    action: { dismiss() },
                     color: Color.customGray
                 )
             }
         }
+        .sheet(isPresented: $showCongratsSheet) {
+            VStack(spacing: 20) {
+                Text("🎉 Parabéns!")
+                    .font(.largeTitle)
+                    .foregroundColor(.green)
+
+                Text("Você concluiu a tarefa com sucesso.")
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.center)
+
+                CustomButton(buttonMensage: "Fechar", action: {
+                    showCongratsSheet = false
+                    dismiss()
+                }, color: .customGreen)
+            }
+            .padding()
+            .background(Color.black)
+            .presentationDetents([.fraction(0.3)])
+        }
     }
 }
-
-
