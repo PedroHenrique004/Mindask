@@ -42,40 +42,36 @@ struct CreateReflection: View {
                         }
                     }
 
-                    CustomButton(buttonMensage: "Salvar") {
-                        if isValidReflection() {
-                            let newReflection = ReflectionModel(
-                                dailyPhrase: dailyPhrase,
-                                id: UUID(),
-                                createdTo: referenceDate,
-                                grade: grade,
-                                reflection: reflectionText,
-                                notificationHour: nil // força horário padrão de 21h
-                            )
+                    CustomButton(
+                        buttonMensage: "Salvar",
+                        action: {
+                            if isValidReflection() {
+                                let newReflection = ReflectionModel(
+                                    dailyPhrase: dailyPhrase,
+                                    id: UUID(),
+                                    createdTo: referenceDate,
+                                    grade: grade,
+                                    reflection: reflectionText,
+                                    notificationHour: nil
+                                )
 
-                            modelContext.insert(newReflection)
-                            try? modelContext.save()
+                                modelContext.insert(newReflection)
+                                try? modelContext.save()
 
-                            reflectionNotification(
-                                for: newReflection.createdTo,
-                                at: newReflection.notificationHour ?? Date(),
-                                id: newReflection.id.uuidString
-                            )
+                                reflectionNotification(
+                                    for: newReflection.createdTo,
+                                    at: newReflection.notificationHour ?? Date(),
+                                    id: newReflection.id.uuidString
+                                )
 
-                            print("""
-                            ✅ Nova reflexão criada com sucesso:
-                            📅 Data: \(newReflection.formattedDate)
-                            ⭐️ Nota: \(newReflection.grade)
-                            💬 Frase: "\(newReflection.dailyPhrase)"
-                            📝 Reflexão: "\(newReflection.reflection)"
-                            """)
-
-                            updateTrigger = UUID()
-                            dismiss()
-                        } else {
-                            showValidationAlert = true
-                        }
-                    }
+                                updateTrigger = UUID()
+                                dismiss()
+                            } else {
+                                showValidationAlert = true
+                            }
+                        },
+                        color: Color.customGreen
+                    )
                     .alert("Por favor, preencha todos os campos antes de salvar.", isPresented: $showValidationAlert) {
                         Button("OK", role: .cancel) { }
                     }

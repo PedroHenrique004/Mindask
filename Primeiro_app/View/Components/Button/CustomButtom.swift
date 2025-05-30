@@ -13,7 +13,8 @@ func savar(){
 
 struct CustomButton: View {
     var buttonMensage: String
-    var action: () -> Void  
+    var action: () -> Void
+    var color: Color
 
     var body: some View {
         ZStack {
@@ -29,7 +30,7 @@ struct CustomButton: View {
                             .foregroundColor(.white)
                             .padding()
                             .frame(width: geometry.size.width * 0.5, height: 48)
-                            .background(Color.customGreen)
+                            .background(color)
                             .cornerRadius(12)
                             .padding(.horizontal, 24)
                     }
@@ -44,6 +45,6 @@ struct CustomButton: View {
 
 
 #Preview {
-    CustomButton(buttonMensage: "Salvar", action: savar)
+    CustomButton(buttonMensage: "Salvar", action: savar, color: Color.customGreen)
 }
 

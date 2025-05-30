@@ -86,7 +86,7 @@ struct EditTask: View {
                             .font(.body)
                     }
 
-                    CustomButton(buttonMensage: "Salvar Alterações") {
+                    CustomButton(buttonMensage: "Salvar Alterações", action: {
                         if isValidTask() {
                             task.name = taskName
                             task.isImportant = isImportant
@@ -107,12 +107,10 @@ struct EditTask: View {
                             let updatedDate = calendar.date(from: fullComponents) ?? taskHour
                             task.hour = updatedDate
 
-                            // ✅ Cancela notificação anterior
                             if let oldID = task.notificationID {
                                 cancelTaskNotification(id: oldID)
                             }
 
-                            // ✅ Gera nova notificação com novo horário
                             let newID = UUID().uuidString
                             task.notificationID = newID
                             taskNotification(for: updatedDate, name: task.name, id: newID)
@@ -121,7 +119,9 @@ struct EditTask: View {
                         } else {
                             showValidationAlert = true
                         }
-                    }
+                    },
+                      color:Color.customGreen
+                    )
                     .alert("Por favor, preencha todos os campos obrigatórios antes de salvar.", isPresented: $showValidationAlert) {
                         Button("OK", role: .cancel) { }
                     }

@@ -80,7 +80,7 @@ struct CreateGroup: View {
 
                     Spacer()
 
-                    CustomButton(buttonMensage: "Criar novo grupo", action: salvar)
+                    CustomButton(buttonMensage: "Criar novo grupo", action: salvar, color: Color.customGreen)
                         .alert("Por favor, preencha todos os campos antes de criar o grupo.", isPresented: $showValidationAlert) {
                             Button("OK", role: .cancel) { }
                         }

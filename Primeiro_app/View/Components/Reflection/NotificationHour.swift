@@ -37,22 +37,27 @@ struct NotificationHour: View {
 
                 Spacer()
 
-                CustomButton(buttonMensage: "Concluído") {
-                    if tempHour != selectedHour {
-                        selectedHour = tempHour
-                        print("Horário alterado para: \(formattedTime(tempHour))")
+                CustomButton(
+                    buttonMensage: "Concluído",
+                    action: {
+                        if tempHour != selectedHour {
+                            selectedHour = tempHour
+                            print("Horário alterado para: \(formattedTime(tempHour))")
 
-                        reflectionNotification(
-                            for: referenceDate,
-                            at: tempHour,
-                            id: reflectionID
-                        )
-                    } else {
-                        print("Horário mantido: \(formattedTime(selectedHour))")
-                    }
+                            reflectionNotification(
+                                for: referenceDate,
+                                at: tempHour,
+                                id: reflectionID
+                            )
+                        } else {
+                            print("Horário mantido: \(formattedTime(selectedHour))")
+                        }
 
-                    onDismiss()
-                }
+                        onDismiss()
+                    },
+                    color: Color.customGreen
+                )
+
             }
             .padding(.horizontal)
         }

@@ -58,7 +58,7 @@ struct NewTask: View {
                             .font(.caption)
                     }
 
-                    CustomButton(buttonMensage: "Criar tarefa") {
+                    CustomButton(buttonMensage: "Criar tarefa", action: {
                         if taskName.trimmingCharacters(in: .whitespaces).isEmpty {
                             showValidationAlert = true
                             return
@@ -94,7 +94,8 @@ struct NewTask: View {
                         showAddTask = false
 
                         taskNotification(for: finalDate, name: taskName, id: notificationID)
-                    }
+                    }, color: Color.customGreen
+                    )
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
