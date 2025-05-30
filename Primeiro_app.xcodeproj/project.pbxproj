@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		3D6E2B332DCEE6ED00948EB4 /* Primeiro_app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Primeiro_app.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindAsk.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,7 +40,7 @@
 		3D6E2B342DCEE6ED00948EB4 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3D6E2B332DCEE6ED00948EB4 /* Primeiro_app.app */,
+				3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		3D6E2B322DCEE6ED00948EB4 /* Primeiro_app */ = {
+		3D6E2B322DCEE6ED00948EB4 /* MindAsk */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3D6E2B3E2DCEE6ED00948EB4 /* Build configuration list for PBXNativeTarget "Primeiro_app" */;
+			buildConfigurationList = 3D6E2B3E2DCEE6ED00948EB4 /* Build configuration list for PBXNativeTarget "MindAsk" */;
 			buildPhases = (
 				3D6E2B2F2DCEE6ED00948EB4 /* Sources */,
 				3D6E2B302DCEE6ED00948EB4 /* Frameworks */,
@@ -63,11 +63,11 @@
 			fileSystemSynchronizedGroups = (
 				3D6E2B352DCEE6ED00948EB4 /* Primeiro_app */,
 			);
-			name = Primeiro_app;
+			name = MindAsk;
 			packageProductDependencies = (
 			);
 			productName = Primeiro_app;
-			productReference = 3D6E2B332DCEE6ED00948EB4 /* Primeiro_app.app */;
+			productReference = 3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				3D6E2B322DCEE6ED00948EB4 /* Primeiro_app */,
+				3D6E2B322DCEE6ED00948EB4 /* MindAsk */,
 			);
 		};
 /* End PBXProject section */
@@ -324,7 +324,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		3D6E2B3E2DCEE6ED00948EB4 /* Build configuration list for PBXNativeTarget "Primeiro_app" */ = {
+		3D6E2B3E2DCEE6ED00948EB4 /* Build configuration list for PBXNativeTarget "MindAsk" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3D6E2B3F2DCEE6ED00948EB4 /* Debug */,

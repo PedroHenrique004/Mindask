@@ -17,6 +17,7 @@ struct StarsWeek: View {
             if let stars = stars {
                 ForEach(0..<stars, id: \.self) { _ in
                     Image(systemName: "star.fill")
+                        .foregroundStyle(.white)
                 }
             } else {
                 Text("Sem avaliações")

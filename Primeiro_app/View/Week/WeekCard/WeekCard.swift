@@ -27,6 +27,7 @@ struct WeekCard: View {
                 }
                 Spacer()
                 Image(systemName: "hand.point.up.left")
+                    .foregroundStyle(.white)
             }
             .padding(.vertical, 24)
         }

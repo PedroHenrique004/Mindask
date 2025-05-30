@@ -16,6 +16,7 @@ struct QuoteWeek: View {
         VStack(alignment: .leading) {
             Text("Frase do dia:")
                 .fontWeight(.bold)
+                .foregroundStyle(.white)
             
             Text(quote ?? "Nenhuma frase registrada para este dia.")
                 .italic()

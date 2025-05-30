@@ -58,10 +58,14 @@ struct DailyTasks: View {
 
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    Capsule()
-                        .fill(Color.white.opacity(0.3))
-                        .frame(width: 40, height: 5)
-                        .padding(.top, 8)
+                    
+                    if !Calendar.current.isDate(referenceDate, inSameDayAs: Date()) {
+                        Capsule()
+                            .fill(Color.white.opacity(0.3))
+                            .frame(width: 40, height: 5)
+                            .padding(.top, 8)
+                    }
+
 
                     HStack {
                         Text("Tarefas")

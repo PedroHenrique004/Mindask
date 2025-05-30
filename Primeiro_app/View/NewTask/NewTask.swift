@@ -24,6 +24,17 @@ struct NewTask: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
+                        
+                        HStack {
+                            Spacer()
+                            Capsule()
+                                .fill(Color.white.opacity(0.3))
+                                .frame(width: 40, height: 5)
+                                .padding(.top, 8)
+                            Spacer()
+                        }
+
+                        
                         TaskName(taskName: $taskName)
                         Importance(isImportant: $isImportant)
                         TaskHour(horarioSelecionado: $taskHour)

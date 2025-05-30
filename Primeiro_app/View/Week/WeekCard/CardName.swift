@@ -16,8 +16,10 @@ struct CardName: View {
         
         HStack (alignment: .center) {
             Text(dayName)
+                .foregroundStyle(.white)
             Spacer()
             Text(date)
+                .foregroundStyle(.white)
         }
         .padding([.top])
        
