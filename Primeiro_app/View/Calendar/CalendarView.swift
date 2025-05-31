@@ -6,17 +6,18 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CalendarView: View {
     
-    
+    @Query private var reflections: [ReflectionModel]
     
     var body: some View {
-        
         ZStack {
-            
+            Color.black.ignoresSafeArea()
             
             VStack {
+                Spacer()
                 
                 HStack {
                     Spacer()
@@ -28,12 +29,12 @@ struct CalendarView: View {
                 
                 Spacer()
                 
-                CalendarComponent()
+                CalendarComponent(reflections: reflections)
+            
+                
+                
+                Spacer()
             }
-            
-            
-            
-            
         }
     }
 }

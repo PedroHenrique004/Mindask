@@ -37,7 +37,7 @@ struct TabBar: View {
                     }
                     .tag(2)
                 
-                Schedule()
+                CalendarView()
                     .tabItem {
                         Image(systemName: "book.closed")
                         Text("Agenda")
