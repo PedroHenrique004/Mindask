@@ -124,7 +124,7 @@ struct DailyTasks: View {
                                             createdTo: referenceDate,
                                             grade: 3,
                                             reflection: "",
-                                            notificationHour: Date()    
+                                            notificationHour: Date()
                                         )
                                     )
 

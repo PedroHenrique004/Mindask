@@ -1,11 +1,9 @@
-//
-//  CalendarComponent.swift
-//  MindAsk
-//
-//  Created by Pedro Santos on 30/05/25.
-//
-
 import SwiftUI
+
+struct IdentifiableDate: Identifiable, Equatable {
+    let id = UUID()
+    let date: Date
+}
 
 struct CalendarComponent: View {
 
@@ -13,6 +11,7 @@ struct CalendarComponent: View {
     var reflections: [ReflectionModel] = []
 
     @State private var currentDate: Date = Date()
+    @State private var referenceDateToPresent: IdentifiableDate? = nil
 
     var monthName: String {
         let formatter = DateFormatter()
@@ -91,7 +90,6 @@ struct CalendarComponent: View {
                     } else {
                         let day = index - (firstWeekdayIndex - 2)
                         let reflection = reflectionFor(day: day)
-
                         let isToday = isToday(day: day)
 
                         Text("\(day)")
@@ -109,12 +107,23 @@ struct CalendarComponent: View {
                                 y: 4
                             )
                             .padding(.bottom, 16)
+                            .onTapGesture {
+                                if let date = dateFor(day: day) {
+                                    referenceDateToPresent = IdentifiableDate(date: date)
+                                }
+                            }
                     }
                 }
             }
             .padding(.top, 32)
         }
         .padding()
+        .sheet(item: $referenceDateToPresent) { identifiable in
+            DailyTasks(
+                selectedTabIndex: .constant(0),
+                referenceDate: identifiable.date
+            )
+        }
     }
 
     // MARK: - Funções auxiliares
@@ -125,24 +134,22 @@ struct CalendarComponent: View {
         }
     }
 
-    private func reflectionFor(day: Int) -> ReflectionModel? {
-        let calendar = Calendar.current
-        var components = calendar.dateComponents([.year, .month], from: currentDate)
+    private func dateFor(day: Int) -> Date? {
+        var components = Calendar.current.dateComponents([.year, .month], from: currentDate)
         components.day = day
-        guard let date = calendar.date(from: components) else { return nil }
+        return Calendar.current.date(from: components)
+    }
 
+    private func reflectionFor(day: Int) -> ReflectionModel? {
+        guard let date = dateFor(day: day) else { return nil }
         return reflections.first {
-            calendar.isDate($0.createdTo, inSameDayAs: date)
+            Calendar.current.isDate($0.createdTo, inSameDayAs: date)
         }
     }
 
     private func isToday(day: Int) -> Bool {
-        let calendar = Calendar.current
-        var components = calendar.dateComponents([.year, .month], from: currentDate)
-        components.day = day
-        guard let date = calendar.date(from: components) else { return false }
-
-        return calendar.isDateInToday(date)
+        guard let date = dateFor(day: day) else { return false }
+        return Calendar.current.isDateInToday(date)
     }
 
     private func colorBasedOnGrade(_ reflection: ReflectionModel?) -> Color {
@@ -152,23 +159,4 @@ struct CalendarComponent: View {
             return Color.customGray
         }
     }
-}
-
-#Preview {
-    let exampleReflections = [
-        ReflectionModel(
-            dailyPhrase: "Foi um dia bom",
-            createdTo: Calendar.current.date(from: DateComponents(year: 2025, month: 5, day: 30))!,
-            grade: 8,
-            reflection: "Completei as tarefas."
-        ),
-        ReflectionModel(
-            dailyPhrase: "Dia difícil",
-            createdTo: Calendar.current.date(from: DateComponents(year: 2025, month: 5, day: 15))!,
-            grade: 2,
-            reflection: "Muita coisa não deu certo."
-        )
-    ]
-
-    return CalendarComponent(weekDay: WeekDay.allCases, reflections: exampleReflections)
 }
