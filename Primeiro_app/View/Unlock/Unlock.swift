@@ -16,11 +16,7 @@ struct Unlock: View {
                 .edgesIgnoringSafeArea(.all)
             
             
-            VStack {
-                Text("Destravar")
-                    .font(.largeTitle)
-                    .foregroundColor(.white)
-            }
+            UnlockTimer()
             
            
             

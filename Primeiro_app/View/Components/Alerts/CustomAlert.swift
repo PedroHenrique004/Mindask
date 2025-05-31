@@ -31,7 +31,7 @@ struct CustomAlert: View {
                         withAnimation {
                             isPresented = false
                         }
-                        onClose()  // ✅ Executa ação ao fechar
+                        onClose() 
                     }) {
                         Text(closeButtonText)
                             .padding()

@@ -16,7 +16,6 @@ struct StartTask: View {
     @State private var isTimerRunning = false
     @State private var showCongratsSheet = false
 
-    // duração limitada para o timer
     var cappedDuration: TimeInterval {
         return min(task.duration, 900)
     }
@@ -34,7 +33,6 @@ struct StartTask: View {
                     .foregroundStyle(.white)
                     .font(.headline)
                     .padding(.bottom, 16)
-                    
 
                 Spacer()
 
@@ -53,9 +51,15 @@ struct StartTask: View {
                 Reminder(taskDuration: task.duration)
 
                 CustomButton(
-                    buttonMensage: "Iniciar",
+                    buttonMensage: isTimerRunning ? "Finalizar" : "Iniciar",
                     action: {
-                        isTimerRunning = true
+                        if isTimerRunning {
+                            task.done = true
+                            try? modelContext.save()
+                            showCongratsSheet = true
+                        } else {
+                            isTimerRunning = true
+                        }
                     },
                     color: Color.customGreen
                 )
@@ -79,10 +83,14 @@ struct StartTask: View {
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
 
-                CustomButton(buttonMensage: "Fechar", action: {
-                    showCongratsSheet = false
-                    dismiss()
-                }, color: .customGreen)
+                CustomButton(
+                    buttonMensage: "Fechar",
+                    action: {
+                        showCongratsSheet = false
+                        dismiss()
+                    },
+                    color: .customGreen
+                )
             }
             .padding()
             .background(Color.black)

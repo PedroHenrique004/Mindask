@@ -126,8 +126,6 @@ struct CalendarComponent: View {
         }
     }
 
-    // MARK: - Funções auxiliares
-
     private func changeMonth(by value: Int) {
         if let newDate = Calendar.current.date(byAdding: .month, value: value, to: currentDate) {
             currentDate = newDate
