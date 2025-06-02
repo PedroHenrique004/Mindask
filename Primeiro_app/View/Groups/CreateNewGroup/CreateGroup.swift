@@ -6,7 +6,6 @@ struct CreateGroup: View {
 
     @State private var groupNameText: String = ""
     @State private var groupDescriptionText: String = ""
-    @State private var repeatWeekly: Bool = false
     @State private var scheduledDays: [WeekDay] = []
 
     @State private var showValidationAlert = false
@@ -23,7 +22,7 @@ struct CreateGroup: View {
         let novoGrupo = GroupModel(
             name: groupNameText,
             details: groupDescriptionText,
-            repeatWeekly: repeatWeekly,
+            repeatWeekly: true, // fixado como sempre se repete
             scheduledDays: scheduledDays
         )
 
@@ -75,7 +74,6 @@ struct CreateGroup: View {
                         GroupName(groupNameText: $groupNameText)
                         GroupDescription(groupDescriptionText: $groupDescriptionText)
                         GroupDays(scheduledDays: $scheduledDays)
-                        GroupEveryWeek(repeatEveryWeek: $repeatWeekly)
                     }
 
                     Spacer()

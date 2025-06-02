@@ -13,6 +13,7 @@ struct NewTask: View {
     @State private var duration: TimeInterval = 0
     @State private var selectedGroup: GroupModel? = nil
     @State private var showValidationAlert = false
+    @State private var alertMessage: String = ""
 
     @State private var showGroupView = false
     @State private var showCreateGroup = false
@@ -24,7 +25,6 @@ struct NewTask: View {
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        
                         HStack {
                             Spacer()
                             Capsule()
@@ -34,7 +34,6 @@ struct NewTask: View {
                             Spacer()
                         }
 
-                        
                         TaskName(taskName: $taskName)
                         Importance(isImportant: $isImportant)
                         TaskHour(horarioSelecionado: $taskHour)
@@ -71,6 +70,7 @@ struct NewTask: View {
 
                     CustomButton(buttonMensage: "Criar tarefa", action: {
                         if taskName.trimmingCharacters(in: .whitespaces).isEmpty {
+                            alertMessage = "O nome da tarefa não pode estar vazio."
                             showValidationAlert = true
                             return
                         }
@@ -87,43 +87,82 @@ struct NewTask: View {
                         fullDateComponents.minute = timeComponents.minute
 
                         let finalDate = calendar.date(from: fullDateComponents) ?? referenceDate
-                        let notificationID = UUID().uuidString
 
-                        let newTask = TaskModel(
-                            name: taskName,
-                            hour: finalDate,
-                            duration: duration,
-                            isImportant: isImportant,
-                            done: false,
-                            group: selectedGroup,
-                            createdTo: referenceDate,
-                            notificationID: notificationID
-                        )
+                        let now = Date()
+                        let today = calendar.startOfDay(for: now)
+                        let isSameDay = calendar.isDate(referenceDate, inSameDayAs: today)
 
-                        modelContext.insert(newTask)
+                        if isSameDay && finalDate < now {
+                            alertMessage = "Não é possível criar uma tarefa com horário anterior ao atual."
+                            showValidationAlert = true
+                            return
+                        }
+
+                        if let group = selectedGroup, group.repeatWeekly {
+                            let startDate = referenceDate
+                            let numberOfWeeks = 4
+
+                            for weekOffset in 0..<numberOfWeeks {
+                                for day in group.scheduledDays {
+                                    if let targetDate = calendar.date(byAdding: .day, value: dayOffset(for: day, from: startDate, inWeek: weekOffset), to: startDate) {
+
+                                        var dateTimeComponents = calendar.dateComponents([.year, .month, .day], from: targetDate)
+                                        let time = calendar.dateComponents([.hour, .minute], from: taskHour)
+                                        dateTimeComponents.hour = time.hour
+                                        dateTimeComponents.minute = time.minute
+
+                                        let scheduledDate = calendar.date(from: dateTimeComponents) ?? targetDate
+                                        let notificationID = UUID().uuidString
+
+                                        let task = TaskModel(
+                                            name: taskName,
+                                            hour: scheduledDate,
+                                            duration: duration,
+                                            isImportant: isImportant,
+                                            done: false,
+                                            group: group,
+                                            createdTo: targetDate,
+                                            notificationID: notificationID
+                                        )
+
+                                        modelContext.insert(task)
+                                        taskNotification(for: scheduledDate, name: taskName, id: notificationID)
+                                    }
+                                }
+                            }
+
+                        } else {
+                            let notificationID = UUID().uuidString
+                            let task = TaskModel(
+                                name: taskName,
+                                hour: finalDate,
+                                duration: duration,
+                                isImportant: isImportant,
+                                done: false,
+                                group: selectedGroup,
+                                createdTo: referenceDate,
+                                notificationID: notificationID
+                            )
+
+                            modelContext.insert(task)
+                            taskNotification(for: finalDate, name: taskName, id: notificationID)
+                        }
+
                         try? modelContext.save()
                         showAddTask = false
-
-                        taskNotification(for: finalDate, name: taskName, id: notificationID)
-                    }, color: Color.customGreen
-                    )
+                    }, color: Color.customGreen)
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
                 .background(Color.black.ignoresSafeArea(edges: .bottom))
             }
-
-            if showValidationAlert {
-                CustomAlert(
-                    isPresented: $showValidationAlert,
-                    iconName: "exclamationmark.triangle.fill",
-                    message: "O nome da tarefa não pode estar vazio.",
-                    closeButtonText: "OK",
-                    onClose: {
-                        showValidationAlert = false
-                    }
-                )
-            }
+        }
+        .alert(isPresented: $showValidationAlert) {
+            Alert(
+                title: Text("Erro"),
+                message: Text(alertMessage),
+                dismissButton: .default(Text("OK"))
+            )
         }
         .fullScreenCover(isPresented: $showGroupView) {
             GroupView(
@@ -131,6 +170,26 @@ struct NewTask: View {
                 showAddTask: $showAddTask,
                 showCreateGroup: $showCreateGroup
             )
+        }
+    }
+
+    private func dayOffset(for day: WeekDay, from base: Date, inWeek weekOffset: Int) -> Int {
+        let calendar = Calendar.current
+        let baseWeekday = calendar.component(.weekday, from: base)
+        let targetWeekday = dayToCalendarWeekday(day)
+        let daysToAdd = (targetWeekday - baseWeekday + 7) % 7 + (weekOffset * 7)
+        return daysToAdd
+    }
+
+    private func dayToCalendarWeekday(_ day: WeekDay) -> Int {
+        switch day {
+        case .sunday: return 1
+        case .monday: return 2
+        case .tuesday: return 3
+        case .wednesday: return 4
+        case .thursday: return 5
+        case .friday: return 6
+        case .saturday: return 7
         }
     }
 }

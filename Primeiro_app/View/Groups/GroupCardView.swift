@@ -1,3 +1,10 @@
+//
+//  GroupCardView.swift
+//  Primeiro_app
+//
+//  Created by Pedro Santos on XX/XX/25
+//
+
 import SwiftUI
 
 struct GroupCardView: View {
@@ -6,6 +13,8 @@ struct GroupCardView: View {
     var onDelete: () -> Void
 
     @State private var showDeleteAlert = false
+    @State private var showEditSheet = false
+    @State private var showGroupView = false 
 
     var body: some View {
         ZStack {
@@ -19,10 +28,14 @@ struct GroupCardView: View {
                     
                     Spacer()
                     
-                    HStack {
-                        Image(systemName: "pencil")
-                            .foregroundStyle(.white)
-                        
+                    HStack(spacing: 16) {
+//                        Button(action: {
+//                            showEditSheet = true
+//                        }) {
+//                            Image(systemName: "pencil")
+//                                .foregroundStyle(.white)
+//                        }
+
                         Button(action: {
                             showDeleteAlert = true
                         }) {
@@ -79,12 +92,19 @@ struct GroupCardView: View {
             .alert("Tem certeza que deseja excluir este grupo?", isPresented: $showDeleteAlert) {
                 Button("Cancelar", role: .cancel) { }
                 Button("Excluir", role: .destructive) {
-                    onDelete()  
+                    onDelete()
                 }
             } message: {
                 Text("TODAS as tarefas desse grupo serão excluídas também")
             }
-            
+            .sheet(isPresented: $showEditSheet) {
+                EditGroup(
+                    group: group,
+                    showEditGroup: $showEditSheet,
+                    showGroupView: $showGroupView
+                )
+                .presentationDragIndicator(.visible)
+            }
         }
     }
 }
