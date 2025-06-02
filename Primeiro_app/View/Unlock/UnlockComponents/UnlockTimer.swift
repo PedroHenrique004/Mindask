@@ -38,7 +38,7 @@ struct UnlockTimer: View {
                 }
                   
                 if isRunning && !showFinalMessage {
-                    TimerMessages(remainingTime: remainingTime)
+                    TimerMessages()
                         .transition(.opacity.combined(with: .scale))
                         .animation(.easeInOut(duration: 0.8), value: isRunning)
                 } else {
@@ -91,7 +91,6 @@ struct UnlockTimer: View {
 
                 Spacer()
 
-                // Botão "Sim"
                 if showContent && !askedToUnlock && !showFinalMessage {
                     CustomButton(
                         buttonMensage: "Sim",
@@ -106,7 +105,6 @@ struct UnlockTimer: View {
                     .animation(.easeInOut(duration: 0.4), value: askedToUnlock)
                 }
 
-                // Botões "Iniciar" e "Cancelar"
                 if askedToUnlock && !showFinalMessage {
                     VStack {
                         CustomButton(

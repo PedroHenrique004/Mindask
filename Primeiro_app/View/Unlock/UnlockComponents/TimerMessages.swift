@@ -16,22 +16,14 @@ struct TimerMessages: View {
         "Apenas relaxe"
     ]
 
-    var remainingTime: TimeInterval
-
-    @State private var previousMessage: String = ""
+    @State private var currentIndex = 0
     @State private var showMessage = true
-
-    var currentMessage: String {
-        let totalMessages = messages.count
-        let secondsPerMessage = 90.0
-        let index = Int((600.0 - remainingTime) / secondsPerMessage)
-        return index < totalMessages - 1 ? messages[index] : messages.last!
-    }
+    @State private var timer = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
 
     var body: some View {
         ZStack {
             if showMessage {
-                Text(currentMessage)
+                Text(messages[currentIndex])
                     .foregroundStyle(.white)
                     .font(.title3)
                     .fontWeight(.bold)
@@ -40,26 +32,21 @@ struct TimerMessages: View {
             }
         }
         .padding(.top, 32)
-        .onChange(of: currentMessage) { newMessage in
-            if newMessage != previousMessage {
-                withAnimation(.easeOut(duration: 0.3)) {
-                    showMessage = false
-                }
+        .onReceive(timer) { _ in
+            withAnimation(.easeOut(duration: 0.3)) {
+                showMessage = false
+            }
 
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    previousMessage = newMessage
-                    withAnimation(.easeIn(duration: 0.3)) {
-                        showMessage = true
-                    }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                currentIndex = (currentIndex + 1) % messages.count
+                withAnimation(.easeIn(duration: 0.3)) {
+                    showMessage = true
                 }
             }
-        }
-        .onAppear {
-            previousMessage = currentMessage
         }
     }
 }
 
 #Preview {
-    TimerMessages(remainingTime: 600)
+    TimerMessages()
 }

@@ -75,9 +75,9 @@ struct StartTask: View {
         }
         .sheet(isPresented: $showCongratsSheet) {
             VStack(spacing: 20) {
-                Text("🎉 Parabéns!")
+                Text("🎉 Parabéns! 🎉")
                     .font(.largeTitle)
-                    .foregroundColor(.green)
+                    .foregroundColor(.customGreen)
 
                 Text("Você concluiu a tarefa com sucesso.")
                     .foregroundColor(.white)

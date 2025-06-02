@@ -21,9 +21,10 @@ struct CalendarView: View {
                 
                 HStack {
                     Spacer()
-                    Text("Calendário")
+                    Text("Sua Agenda")
                         .foregroundStyle(.white)
                         .font(.title)
+                        .fontWeight(.bold)
                     Spacer()
                 }
                 
