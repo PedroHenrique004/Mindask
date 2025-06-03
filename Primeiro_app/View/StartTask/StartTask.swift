@@ -28,7 +28,7 @@ struct StartTask: View {
                 Spacer()
 
                 Message(taskDuration: task.duration)
-                
+
                 Text(task.name)
                     .foregroundStyle(.white)
                     .font(.headline)
@@ -71,6 +71,20 @@ struct StartTask: View {
                     action: { dismiss() },
                     color: Color.customGray
                 )
+            }
+        }
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button(action: {
+                    dismiss()
+                }) {
+                    HStack {
+                        Image(systemName: "chevron.left")
+                        Text("Voltar")
+                    }
+                    .foregroundColor(.white)
+                }
             }
         }
         .sheet(isPresented: $showCongratsSheet) {

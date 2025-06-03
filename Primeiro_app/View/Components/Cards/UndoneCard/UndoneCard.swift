@@ -37,6 +37,7 @@ struct UndoneCard: View {
                         .padding(.trailing, 32)
                         .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 4)
                     }
+                    .navigationTitle("Tarefas")
                     .buttonStyle(PlainButtonStyle())
                     .alert("Finalização bloqueada", isPresented: $showBlockedAlert) {
                         Button("OK", role: .cancel) { }
@@ -65,29 +66,4 @@ struct UndoneCard: View {
     }
 }
 
-//
-//Button {
-//    if isPast {
-//        showBlockedAlert = true
-//    } else {
-//        showFinishAlert = true
-//    }
-//} label: {
-//    ZStack {
-//        RoundedRectangle(cornerRadius: 10)
-//            .frame(width: 120, height: 24)
-//            .foregroundColor(task.isImportant ? Color.customDarkGreen : Color.customDarkGray)
-//            .overlay(
-//                RoundedRectangle(cornerRadius: 10)
-//                    .stroke(style: StrokeStyle(lineWidth: 1))
-//                    .foregroundStyle(.white.opacity(0.5))
-//            )
-//            .padding(.vertical, 5)
-//
-//        Text("Finalizar")
-//            .foregroundStyle(.white)
-//            .font(.system(size: 10))
-//            .fontWeight(.thin)
-//    }
-//    .shadow(color: Color.black.opacity(0.2), radius: 4, x: 0, y: 4)
-//}
+
