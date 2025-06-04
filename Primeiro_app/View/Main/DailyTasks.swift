@@ -13,6 +13,7 @@ struct DailyTasks: View {
     @State var showAddTask = false
     @State var showCreateReflection = false
     @State var updateTrigger = UUID()
+    @State private var showFutureAlert = false
 
     var referenceDate: Date
 
@@ -55,81 +56,85 @@ struct DailyTasks: View {
         ZStack {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            NavigationStack {
-                VStack(spacing: 0) {
-                    ZStack(alignment: .topLeading) {
-                        VStack(alignment: .leading) {
-                            TodayDate(referenceDate: referenceDate)
-                            CustomPicker(activePage: $activePage, pages: pages)
+            VStack(spacing: 0) {
+                VStack(spacing: 12) {
+                    Capsule()
+                        .fill(Color.white.opacity(0.3))
+                        .frame(width: 40, height: 5)
+                        .padding(.top, 8)
 
-                            Group {
-                                if activePage == "Tarefas" {
-                                    TasksView(referenceDate: referenceDate)
-                                } else {
-                                    if referenceDate > Date() {
-                                        CustomAlert(
-                                            isPresented: $isPresented,
-                                            iconName: "questionmark",
-                                            message: "Você não pode refletir sobre um dia que ainda não passou!",
-                                            closeButtonText: "Voltar",
-                                            onClose: {
-                                                activePage = "Tarefas"
-                                            }
-                                        )
-                                    } else {
-                                        if let reflection = reflectionForDate {
-                                            Reflection(
-                                                referenceDate: referenceDate,
-                                                reflection: reflection,
-                                                updateTrigger: $updateTrigger
-                                            )
-                                            .id(updateTrigger)
-                                        } else {
-                                            CreateLink(showCreateReflection: $showCreateReflection)
-                                                .id(updateTrigger)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    .sheet(isPresented: $showCreateReflection) {
-                        CreateReflection(
-                            referenceDate: referenceDate,
-                            updateTrigger: $updateTrigger
-                        )
-                        .environment(\.modelContext, modelContext)
-                    }
-                    .sheet(isPresented: $showAddTask) {
-                        if referenceDate >= Calendar.current.startOfDay(for: Date()) {
-                            NavigationStack {
-                                NewTask(showAddTask: $showAddTask, isPresented: isPresented)
-                                    .presentationDragIndicator(.visible)
-                                    .environment(\.modelContext, modelContext)
-                            }
-                        } else {
-                            EmptyView()
-                        }
-                    }
-                }
-                .toolbar {
-                    ToolbarItem(placement: .navigation) {
-                        Text(toolbarMessage)
-                            .font(.title)
+                    HStack {
+                        Text("Tarefas")
+                            .foregroundColor(.white)
+                            .font(.largeTitle)
                             .fontWeight(.bold)
-                            .foregroundStyle(.white)
-                    }
 
-                    if toolbarMessage == "Tarefas" && referenceDate >= Calendar.current.startOfDay(for: Date()) {
-                        ToolbarItem(placement: .navigationBarTrailing) {
+                        Spacer()
+
+                        if referenceDate >= Calendar.current.startOfDay(for: Date()) {
                             Button(action: {
                                 showAddTask = true
                             }) {
                                 Image(systemName: "plus")
-                                    .foregroundStyle(.white)
-                                    .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                                    .font(.title2)
+                                    .padding(8)
+                                    .background(Color.white.opacity(0.2))
+                                    .clipShape(Circle())
                             }
                         }
+                    }
+                    .padding(.horizontal)
+                }
+                .background(Color.black)
+
+                VStack(alignment: .leading) {
+                    TodayDate(referenceDate: referenceDate)
+                    CustomPicker(
+                        activePage: $activePage,
+                        pages: pages,
+                        referenceDate: referenceDate,
+                        showSwiftAlert: $showFutureAlert
+                    )
+
+                    Group {
+                        if activePage == "Tarefas" {
+                            TasksView(referenceDate: referenceDate)
+                        } else {
+                            if referenceDate > Date() {
+                                EmptyView() // Bloqueado pelo Picker
+                            } else {
+                                if let reflection = reflectionForDate {
+                                    Reflection(
+                                        referenceDate: referenceDate,
+                                        reflection: reflection,
+                                        updateTrigger: $updateTrigger
+                                    )
+                                    .id(updateTrigger)
+                                } else {
+                                    CreateLink(showCreateReflection: $showCreateReflection)
+                                        .id(updateTrigger)
+                                }
+                            }
+                        }
+                    }
+                }
+                .sheet(isPresented: $showCreateReflection) {
+                    CreateReflection(
+                        referenceDate: referenceDate,
+                        updateTrigger: $updateTrigger
+                    )
+                    .environment(\.modelContext, modelContext)
+                }
+                .sheet(isPresented: $showAddTask) {
+                    if referenceDate >= Calendar.current.startOfDay(for: Date()) {
+                        NavigationStack {
+                            NewTask(showAddTask: $showAddTask, isPresented: isPresented, referenceDate: referenceDate)
+                                .presentationDragIndicator(.visible)
+                                .environment(\.modelContext, modelContext)
+                        }
+                    } else {
+                        EmptyView()
                     }
                 }
             }
@@ -141,6 +146,9 @@ struct DailyTasks: View {
         }
         .onChange(of: updateTrigger) { _ in
             loadReflections()
+        }
+        .alert("Você não pode refletir sobre um dia que ainda não passou.", isPresented: $showFutureAlert) {
+            Button("OK", role: .cancel) { }
         }
     }
 

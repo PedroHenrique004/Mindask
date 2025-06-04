@@ -1,10 +1,3 @@
-//
-//  Cards.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 13/05/25.
-//
-
 import SwiftUI
 
 struct Cards: View {
@@ -18,9 +11,8 @@ struct Cards: View {
 
     var body: some View {
         ZStack {
-            Color.black
-                .edgesIgnoringSafeArea(.all)
-            
+            Color.black.edgesIgnoringSafeArea(.all)
+
             VStack {
                 if tasks.isEmpty {
                     NoTasks(referenceDate: referenceDate)
@@ -28,17 +20,14 @@ struct Cards: View {
                     ForEach(tasks.filter { $0.done }, id: \.id) { task in
                         DoneCard(task: task)
                     }
-                    
+
                     ForEach(tasks.filter { !$0.done }, id: \.id) { task in
-                        UndoneCard(task: task, updateTrigger: $updateTrigger)
+                        let isPast = !Calendar.current.isDate(referenceDate, inSameDayAs: Date()) && referenceDate < Date()
+                        UndoneCard(task: task, updateTrigger: $updateTrigger, isPast: isPast, referenceDate: referenceDate)
                     }
                 }
             }
-            .id(updateTrigger) 
+            .id(updateTrigger)
         }
     }
-}
-
-#Preview {
-    Cards(tasks: [], referenceDate: Date())
 }

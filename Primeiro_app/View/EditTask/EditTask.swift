@@ -89,9 +89,24 @@ struct EditTask: View {
                         if isValidTask() {
                             task.name = taskName
                             task.isImportant = isImportant
-                            task.hour = taskHour
                             task.duration = duration
                             task.group = selectedGroup
+
+                            // ✅ Combina referenceDate com nova hora
+                            let calendar = Calendar.current
+                            let dayComponents = calendar.dateComponents([.year, .month, .day], from: referenceDate)
+                            let hourComponents = calendar.dateComponents([.hour, .minute], from: taskHour)
+
+                            var fullComponents = DateComponents()
+                            fullComponents.year = dayComponents.year
+                            fullComponents.month = dayComponents.month
+                            fullComponents.day = dayComponents.day
+                            fullComponents.hour = hourComponents.hour
+                            fullComponents.minute = hourComponents.minute
+
+                            let updatedDate = calendar.date(from: fullComponents) ?? taskHour
+                            task.hour = updatedDate
+
                             dismiss()
                         } else {
                             showValidationAlert = true
@@ -109,7 +124,7 @@ struct EditTask: View {
                 iconName: "questionmark",
                 message: "Grupos são uma forma de organizar suas tarefas que possuem padrões e se repetem com frequência na sua rotina.",
                 closeButtonText: "Fechar",
-                onClose: { print("Fechou") }
+                onClose: { }
             )
         }
         .navigationBarTitleDisplayMode(.inline)
