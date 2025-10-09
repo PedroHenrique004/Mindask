@@ -26,7 +26,7 @@ struct TabBar: View {
                 DailyTasks(selectedTabIndex: $selectedTabIndex)
                     .tabItem {
                         Image(systemName: "list.bullet.clipboard")
-                        Text("Tarefas")
+                        Text("TaskBar")
                     }
                     .tag(1)
                 

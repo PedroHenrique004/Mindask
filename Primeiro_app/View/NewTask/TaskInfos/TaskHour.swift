@@ -20,6 +20,7 @@ struct TaskHour: View {
                 .colorScheme(.dark)
                 .tint(.white)
                 .padding(.horizontal)
+                
         }
         .padding(.leading, 8)
         .background(Color.black)

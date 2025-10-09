@@ -8,8 +8,6 @@ struct WeekList: View {
 
     var utils = TimeUtils()
 
-    let weekDays = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sabado"]
-
     @State private var selectedDate: Date = Date()
     @State private var showDailyTasks: Bool = false
     @State private var reloadTrigger = UUID()
@@ -20,6 +18,13 @@ struct WeekList: View {
         let weekday = calendar.component(.weekday, from: today)
         let startOfWeek = calendar.date(byAdding: .day, value: -(weekday - 1), to: today) ?? today
         return (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: startOfWeek) }
+    }
+
+    func localizedWeekday(for date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale.current
+        formatter.dateFormat = "EEEE"
+        return formatter.string(from: date).capitalized
     }
 
     func reflection(for date: Date) -> ReflectionModel? {
@@ -35,7 +40,7 @@ struct WeekList: View {
             List {
                 ForEach(Array(0..<7), id: \.self) { index in
                     let date = weekDates[index]
-                    let dayName = weekDays[index]
+                    let dayName = localizedWeekday(for: date)
 
                     Group {
                         if date <= Date() {

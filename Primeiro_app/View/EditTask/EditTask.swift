@@ -80,7 +80,7 @@ struct EditTask: View {
                     Button(action: {
                         showGroupView = true
                     }) {
-                        Text("ver meus grupos")
+                        Text("Ver meus grupos")
                             .underline()
                             .foregroundStyle(.white)
                             .font(.body)

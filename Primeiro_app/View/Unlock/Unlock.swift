@@ -14,13 +14,7 @@ struct Unlock: View {
         ZStack {
             Color.black
                 .edgesIgnoringSafeArea(.all)
-            
-            
             UnlockTimer()
-            
-           
-            
-            
         }
         
     }

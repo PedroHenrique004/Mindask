@@ -13,6 +13,8 @@ struct TodayDate: View {
     var utils = TimeUtils()
     
     var body: some View {
+        
+        
         HStack {
             Text("\(utils.formatDayOfWeek(date: referenceDate)) - \(utils.formatDateDay(date: referenceDate))")
                 .foregroundStyle(.white)

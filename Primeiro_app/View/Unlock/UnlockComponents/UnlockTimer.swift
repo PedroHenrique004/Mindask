@@ -1,10 +1,3 @@
-//
-//  UnlockTimer.swift
-//  MindAsk
-//
-//  Created by Pedro Santos on 31/05/25.
-//
-
 import SwiftUI
 
 struct UnlockTimer: View {
@@ -31,7 +24,7 @@ struct UnlockTimer: View {
             VStack {
                 
                 if isRunning && !showFinalMessage {
-                    Text("Siga as instruções:")
+                    Text(NSLocalizedString("follow_instructions", comment: ""))
                         .font(.caption)
                         .foregroundStyle(.white)
                         .padding(.bottom, 8)
@@ -56,21 +49,24 @@ struct UnlockTimer: View {
 
                     Group {
                         if showFinalMessage {
-                            Text("“O primeiro passo \né o mais importante”")
-                                .font(.title3)
-                                .fontWeight(.bold)
-                                .foregroundColor(.white)
-                                .multilineTextAlignment(.center)
-                                .transition(.opacity.combined(with: .scale))
+                            VStack(spacing: 4) {
+                                Text(NSLocalizedString("first_step_line1", comment: ""))
+                                Text(NSLocalizedString("first_step_line2", comment: ""))
+                            }
+                            .font(.title3)
+                            .fontWeight(.bold)
+                            .foregroundColor(.white)
+                            .multilineTextAlignment(.center)
+                            .transition(.opacity.combined(with: .scale))
                         } else if showContent && !askedToUnlock {
-                            Text("Está se sentindo travado?")
+                            Text(NSLocalizedString("feeling_stuck", comment: ""))
                                 .font(.title3)
                                 .fontWeight(.bold)
                                 .foregroundColor(.white)
                                 .multilineTextAlignment(.center)
                                 .transition(.opacity.combined(with: .scale))
                         } else if askedToUnlock && !isRunning {
-                            Text("Inicie o modo destravar")
+                            Text(NSLocalizedString("start_unlock_mode", comment: ""))
                                 .font(.title3)
                                 .fontWeight(.bold)
                                 .foregroundColor(.white)
@@ -93,7 +89,7 @@ struct UnlockTimer: View {
 
                 if showContent && !askedToUnlock && !showFinalMessage {
                     CustomButton(
-                        buttonMensage: "Sim",
+                        buttonMensage: NSLocalizedString("yes", comment: ""),
                         action: {
                             withAnimation(.easeInOut(duration: 0.4)) {
                                 askedToUnlock = true
@@ -108,7 +104,9 @@ struct UnlockTimer: View {
                 if askedToUnlock && !showFinalMessage {
                     VStack {
                         CustomButton(
-                            buttonMensage: isRunning ? "Pausar" : "Iniciar",
+                            buttonMensage: isRunning
+                                ? NSLocalizedString("pause", comment: "")
+                                : NSLocalizedString("start", comment: ""),
                             action: {
                                 withAnimation(.easeInOut(duration: 0.3)) {
                                     isRunning.toggle()
@@ -119,7 +117,7 @@ struct UnlockTimer: View {
                         .padding(.bottom, -16)
 
                         CustomButton(
-                            buttonMensage: "Cancelar",
+                            buttonMensage: NSLocalizedString("cancel", comment: ""),
                             action: {
                                 withAnimation {
                                     isRunning = false

@@ -26,7 +26,7 @@ struct CustomPicker: View {
         ZStack(alignment: .top) {
             Color.black
 
-            Picker(selection: $internalPage, label: Text("Tarefas")) {
+            Picker(selection: $internalPage, label: Text(NSLocalizedString("tasks_label", comment: ""))) {
                 ForEach(pages, id: \.self) { page in
                     Text(page).tag(page)
                 }
@@ -35,9 +35,10 @@ struct CustomPicker: View {
             .padding(16)
             .padding(.bottom, 32)
             .onChange(of: internalPage) { newValue in
-                if referenceDate > Date() && newValue == "Reflita sobre o seu dia" {
+                if !Calendar.current.isDateInToday(referenceDate) &&
+                    newValue == NSLocalizedString("reflect_on_day", comment: "") {
                     showSwiftAlert = true
-                    internalPage = "Tarefas"
+                    internalPage = NSLocalizedString("tasks_label", comment: "")
                 } else {
                     activePage = newValue
                 }

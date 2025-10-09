@@ -7,7 +7,7 @@
 
 import Foundation
 import UIKit
-import SwiftUICore
+import SwiftUI
 
 extension Color {
     static let customGreen = Color(#colorLiteral(red: 0, green: 0.6258146763, blue: 0.5518010855, alpha: 1))

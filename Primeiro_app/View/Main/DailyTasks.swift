@@ -4,8 +4,11 @@ import SwiftData
 
 struct DailyTasks: View {
 
-    @State var activePage: String = "Tarefas"
-    var pages: [String] = ["Tarefas", "Reflita sobre o seu dia"]
+    @State var activePage: String = NSLocalizedString("tasks_label", comment: "")
+    var pages: [String] = [
+        NSLocalizedString("tasks_label", comment: ""),
+        NSLocalizedString("reflect_on_day", comment: "")
+    ]
     @State var activePageIndex: Int = 0
 
     @Binding var selectedTabIndex: Int
@@ -48,7 +51,7 @@ struct DailyTasks: View {
         do {
             reflections = try modelContext.fetch(descriptor)
         } catch {
-            print(" Erro ao buscar reflexões: \(error)")
+            print("Erro ao buscar reflexões: \(error)")
         }
     }
 
@@ -58,7 +61,7 @@ struct DailyTasks: View {
 
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    
+
                     if !Calendar.current.isDate(referenceDate, inSameDayAs: Date()) {
                         Capsule()
                             .fill(Color.white.opacity(0.3))
@@ -66,9 +69,8 @@ struct DailyTasks: View {
                             .padding(.top, 8)
                     }
 
-
                     HStack {
-                        Text("Tarefas")
+                        Text(NSLocalizedString("tasks_label", comment: ""))
                             .foregroundColor(.white)
                             .font(.largeTitle)
                             .fontWeight(.bold)
@@ -102,7 +104,7 @@ struct DailyTasks: View {
                     )
 
                     Group {
-                        if activePage == "Tarefas" {
+                        if activePage == NSLocalizedString("tasks_label", comment: "") {
                             TasksView(referenceDate: referenceDate)
                         } else {
                             if referenceDate > Date() {
@@ -127,7 +129,6 @@ struct DailyTasks: View {
                                             notificationHour: Date()
                                         )
                                     )
-
                                     .id(updateTrigger)
                                 }
                             }
@@ -162,18 +163,23 @@ struct DailyTasks: View {
         .onChange(of: updateTrigger) { _ in
             loadReflections()
         }
-        .alert("Você não pode refletir sobre um dia que ainda não passou.", isPresented: $showFutureAlert) {
+        .alert(NSLocalizedString("cannot_reflect_future", comment: ""), isPresented: $showFutureAlert) {
             Button("OK", role: .cancel) { }
         }
     }
 
     var toolbarMessage: String {
         switch selectedTabIndex {
-        case 1: return "Tarefas"
-        case 2: return "Planeje sua semana"
-        case 3: return "Organize sua agenda"
-        case 4: return "Destrave seu potencial"
-        default: return "Bem-vindo"
+        case 1: return NSLocalizedString("tasks_label", comment: "")
+        case 2: return NSLocalizedString("plan_your_week", comment: "")
+        case 3: return NSLocalizedString("organize_schedule", comment: "")
+        case 4: return NSLocalizedString("unlock_potential", comment: "")
+        default: return NSLocalizedString("welcome", comment: "")
         }
     }
 }
+
+
+
+
+

@@ -29,6 +29,7 @@ struct GroupCardView: View {
                     Spacer()
                     
                     HStack(spacing: 16) {
+                        // Não está funcionando
 //                        Button(action: {
 //                            showEditSheet = true
 //                        }) {
@@ -96,14 +97,6 @@ struct GroupCardView: View {
                 }
             } message: {
                 Text("TODAS as tarefas desse grupo serão excluídas também")
-            }
-            .sheet(isPresented: $showEditSheet) {
-                EditGroup(
-                    group: group,
-                    showEditGroup: $showEditSheet,
-                    showGroupView: $showGroupView
-                )
-                .presentationDragIndicator(.visible)
             }
         }
     }

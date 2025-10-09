@@ -1,24 +1,21 @@
-//
-//  QuoteWeek.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 27/05/25.
-//
-
 import SwiftUI
 
 struct QuoteWeek: View {
     
-    var quote: String?  // Agora é opcional
+    var quote: String?
     
     var body: some View {
-        
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 2) {
+            
             Text("Frase do dia:")
                 .fontWeight(.bold)
                 .foregroundStyle(.white)
-            
-            Text(quote ?? "Nenhuma frase registrada para este dia.")
+                .lineLimit(1)
+                .minimumScaleFactor(0.01)
+                .allowsTightening(true)
+                .layoutPriority(1)
+
+            Text(quote ?? NSLocalizedString("no_quote_registered", comment: ""))
                 .italic()
                 .foregroundStyle(.white)
                 .font(.caption)
@@ -27,5 +24,5 @@ struct QuoteWeek: View {
 }
 
 #Preview {
-    QuoteWeek(quote: nil)  
+    QuoteWeek(quote: nil)
 }

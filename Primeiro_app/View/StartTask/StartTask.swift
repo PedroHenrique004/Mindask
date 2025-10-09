@@ -1,10 +1,3 @@
-//
-//  StartTask.swift
-//  Primeiro_app
-//
-//  Created by Pedro Santos on 30/05/25.
-//
-
 import SwiftUI
 import SwiftData
 
@@ -51,7 +44,9 @@ struct StartTask: View {
                 Reminder(taskDuration: task.duration)
 
                 CustomButton(
-                    buttonMensage: isTimerRunning ? "Finalizar" : "Iniciar",
+                    buttonMensage: isTimerRunning
+                        ? NSLocalizedString("finish", comment: "")
+                        : NSLocalizedString("start", comment: ""),
                     action: {
                         if isTimerRunning {
                             task.done = true
@@ -67,7 +62,7 @@ struct StartTask: View {
                 .padding(.top, 24)
 
                 CustomButton(
-                    buttonMensage: "Cancelar",
+                    buttonMensage: NSLocalizedString("cancel", comment: ""),
                     action: { dismiss() },
                     color: Color.customGray
                 )

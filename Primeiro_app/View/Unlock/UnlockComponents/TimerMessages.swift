@@ -1,19 +1,12 @@
-//
-//  TimerMessages.swift
-//  MindAsk
-//
-//  Created by Pedro Santos on 31/05/25.
-//
-
 import SwiftUI
 
 struct TimerMessages: View {
     let messages = [
-        "Esqueça o que está fazendo",
-        "Tome um copo de água",
-        "Troque de ambiente",
-        "Escute uma música",
-        "Apenas relaxe"
+        NSLocalizedString("timer_message_1", comment: ""),
+        NSLocalizedString("timer_message_2", comment: ""),
+        NSLocalizedString("timer_message_3", comment: ""),
+        NSLocalizedString("timer_message_4", comment: ""),
+        NSLocalizedString("timer_message_5", comment: "")
     ]
 
     @State private var currentIndex = 0

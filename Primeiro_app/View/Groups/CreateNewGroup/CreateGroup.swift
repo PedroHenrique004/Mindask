@@ -22,7 +22,7 @@ struct CreateGroup: View {
         let novoGrupo = GroupModel(
             name: groupNameText,
             details: groupDescriptionText,
-            repeatWeekly: true, // fixado como sempre se repete
+            repeatWeekly: true,
             scheduledDays: scheduledDays
         )
 
@@ -50,7 +50,7 @@ struct CreateGroup: View {
                 Color.black.edgesIgnoringSafeArea(.all)
 
                 VStack(alignment: .leading) {
-                    HStack {
+                    HStack(alignment: .center) {
                         Button(action: {
                             showCreateGroup = false
                             showGroupView = true
@@ -60,12 +60,13 @@ struct CreateGroup: View {
                                 .font(.title)
                         }
 
-                        Text("Criar novo grupo")
-                            .foregroundStyle(.white)
-                            .font(.title)
-                            .fontWeight(.bold)
-                            .padding(.leading, 8)
+                        Text(NSLocalizedString("Criar novo grupo", comment: "Título da tela de criar grupo"))
+                                                   .foregroundStyle(.white)
+                                                   .font(.title)
+                                                   .fontWeight(.bold)
+                                                   .padding(.leading, 8)
                     }
+                    .frame(minHeight: 40)
                     .padding(.top, 16)
                     .padding(.horizontal, 16)
                     .padding(.bottom, 32)

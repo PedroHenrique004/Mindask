@@ -9,18 +9,17 @@ import SwiftUI
 
 struct Importance: View {
     
-    @Binding var isImportant: Bool 
+    @Binding var isImportant: Bool
     
     var body: some View {
-        
-        HStack {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
             Rectangle()
                 .fill(isImportant ? Color.customGreen : Color.black)
                 .overlay(
                     Rectangle().stroke(Color.white, lineWidth: 1)
                 )
                 .frame(width: 16, height: 16)
-                .padding(.trailing, 8)
+                .alignmentGuide(.firstTextBaseline) { d in d[.bottom] }
                 .padding(.leading, 24)
                 .onTapGesture {
                     isImportant.toggle()
@@ -29,9 +28,10 @@ struct Importance: View {
             Text("Marcar como importante")
                 .foregroundStyle(.white)
                 .fontWeight(.bold)
+                .alignmentGuide(.firstTextBaseline) { d in d[.firstTextBaseline] }
+                .padding(.bottom, -50)
         }
         .padding(.bottom, 32)
-   
     }
 }
 
@@ -39,5 +39,3 @@ struct Importance: View {
     @Previewable @State var isImportant = false
     return Importance(isImportant: $isImportant)
 }
-
-

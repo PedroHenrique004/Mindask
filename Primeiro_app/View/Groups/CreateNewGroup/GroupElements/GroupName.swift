@@ -14,7 +14,7 @@ struct GroupName: View {
     var body: some View {
             
         VStack(alignment: .leading) {
-            Text("Nome: ")
+            Text(NSLocalizedString("Nome: ", comment: "Label do campo nome do grupo"))
                 .foregroundColor(.white)
                 .font(.title2)
                 .padding(.leading, 24)
@@ -28,11 +28,11 @@ struct GroupName: View {
                         RoundedRectangle(cornerRadius: 8)
                             .stroke(Color.white, lineWidth: 2)
                     )
-                    .padding(.horizontal, 16) 
+                    .padding(.horizontal, 16)
                     .padding(.bottom, 16)
                 
                 if groupNameText.isEmpty {
-                    Text("Digite o nome do seu grupo")
+                    Text(NSLocalizedString("group_name_placeholder", comment: "Placeholder do campo nome do grupo"))
                         .foregroundColor(.customLightGray)
                         .padding(.leading, 32)
                         .padding(.top, -16)
@@ -54,3 +54,4 @@ struct GroupNamePreviewWrapper: View {
         GroupName(groupNameText: $groupNameText)
     }
 }
+

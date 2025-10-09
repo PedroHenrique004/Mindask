@@ -62,15 +62,17 @@ struct NewTask: View {
                     Button(action: {
                         showGroupView = true
                     }) {
-                        Text("Ver meus grupos")
+                        Text(NSLocalizedString("my_groups", comment: ""))
                             .underline()
                             .foregroundColor(.white)
                             .font(.caption)
+                            .frame(height: 16, alignment: .center) 
                     }
 
-                    CustomButton(buttonMensage: "Criar tarefa", action: {
+
+                    CustomButton(buttonMensage: NSLocalizedString("create_task", comment: ""), action: {
                         if taskName.trimmingCharacters(in: .whitespaces).isEmpty {
-                            alertMessage = "O nome da tarefa não pode estar vazio."
+                            alertMessage = NSLocalizedString("O nome da tarefa não pode estar vazio.", comment: "")
                             showValidationAlert = true
                             return
                         }
@@ -87,13 +89,12 @@ struct NewTask: View {
                         fullDateComponents.minute = timeComponents.minute
 
                         let finalDate = calendar.date(from: fullDateComponents) ?? referenceDate
-
                         let now = Date()
                         let today = calendar.startOfDay(for: now)
                         let isSameDay = calendar.isDate(referenceDate, inSameDayAs: today)
 
                         if isSameDay && finalDate < now {
-                            alertMessage = "Não é possível criar uma tarefa com horário anterior ao atual."
+                            alertMessage = NSLocalizedString("Não é possível criar uma tarefa com horário anterior ao atual.", comment: "")
                             showValidationAlert = true
                             return
                         }
@@ -130,7 +131,6 @@ struct NewTask: View {
                                     }
                                 }
                             }
-
                         } else {
                             let notificationID = UUID().uuidString
                             let task = TaskModel(

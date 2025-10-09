@@ -29,7 +29,7 @@ struct TaskGroup: View {
                         .font(.caption)
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
-                        HStack {
+                        HStack(alignment: .center, spacing: 8) {
                             ZStack {
                                 Rectangle()
                                     .stroke(Color.white, lineWidth: 1)
@@ -42,9 +42,10 @@ struct TaskGroup: View {
                                 }
                             }
 
-                            Text("Nenhum grupo")
+                            Text(NSLocalizedString("no_group", comment: ""))
                                 .foregroundStyle(.white)
                                 .font(.caption)
+                                .frame(height: 14, alignment: .center) // altura fixa ajustável
                         }
                         .contentShape(Rectangle())
                         .onTapGesture {

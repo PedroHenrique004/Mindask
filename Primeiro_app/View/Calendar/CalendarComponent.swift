@@ -15,14 +15,14 @@ struct CalendarComponent: View {
 
     var monthName: String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Locale.current
         formatter.dateFormat = "LLLL"
         return formatter.string(from: currentDate).capitalized
     }
 
     var currentYear: String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Locale.current
         formatter.dateFormat = "yyyy"
         return formatter.string(from: currentDate)
     }
@@ -54,7 +54,7 @@ struct CalendarComponent: View {
                         .font(.title2)
                 }
 
-                Text("\(monthName) de \(currentYear)")
+                Text("\(monthName) \(NSLocalizedString("of_connector", comment: "")) \(currentYear)")
                     .foregroundStyle(.white)
                     .font(.title2)
                     .padding(.horizontal, 24)

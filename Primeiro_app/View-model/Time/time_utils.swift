@@ -13,14 +13,14 @@ struct TimeUtils {
     static var currentDayString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEEE"
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Locale.current
         return formatter.string(from: Date())
     }
 
     func formatDayOfWeek(date: Date) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEEE"
-        formatter.locale = Locale(identifier: "pt_BR")
+        formatter.locale = Locale.current
         return formatter.string(from: date)
     }
 
@@ -114,5 +114,4 @@ struct TimeUtils {
             print("❌ Erro ao gerar tarefas semanais automaticamente: \(error)")
         }
     }
-
 }

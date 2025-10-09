@@ -28,11 +28,12 @@ struct GroupView: View {
                                 .font(.title2)
                         }
 
-                        Text("Meus Grupos")
+                        Text(NSLocalizedString("my_groups_title", comment: ""))
                             .foregroundStyle(.white)
                             .font(.title)
                             .fontWeight(.bold)
                             .padding(.leading, 8)
+
 
                         Spacer()
 
