@@ -6,6 +6,7 @@ struct Reflection: View {
     let referenceDate: Date
     let reflection: ReflectionModel
     @Binding var updateTrigger: UUID
+    @State private var isEditing: Bool = false
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -69,8 +70,26 @@ struct Reflection: View {
                         }
                         .padding(.top, 16)
                     }
+                    
+                    if Calendar.current.isDateInToday(referenceDate) {
+                        CustomButton(
+                            buttonMensage: "Editar",
+                            action: {
+                                isEditing = true
+                            },
+                            color: Color.customGreen
+                        )
+                        .padding()
+                    }
                 }
             }
+        }
+        .sheet(isPresented: $isEditing) {
+            CreateReflection(
+                referenceDate: referenceDate,
+                updateTrigger: $updateTrigger,
+                existingReflection: reflection
+            )
         }
     }
 }

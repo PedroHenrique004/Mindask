@@ -6,9 +6,20 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		3D8E7D4E2FAD12D300A1F9C2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3D6E2B2B2DCEE6ED00948EB4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3D6E2B322DCEE6ED00948EB4;
+			remoteInfo = MindAsk;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		3D33FBDF2DEE198F009BCD4F /* MindAsk-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "MindAsk-Info.plist"; sourceTree = "<group>"; };
 		3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindAsk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D8E7D4A2FAD12D300A1F9C2 /* MindAskTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindAskTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -17,10 +28,22 @@
 			path = Primeiro_app;
 			sourceTree = "<group>";
 		};
+		3D8E7D4B2FAD12D300A1F9C2 /* MindAskTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MindAskTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		3D6E2B302DCEE6ED00948EB4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D8E7D472FAD12D300A1F9C2 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -35,6 +58,7 @@
 			children = (
 				3D33FBDF2DEE198F009BCD4F /* MindAsk-Info.plist */,
 				3D6E2B352DCEE6ED00948EB4 /* Primeiro_app */,
+				3D8E7D4B2FAD12D300A1F9C2 /* MindAskTests */,
 				3D6E2B342DCEE6ED00948EB4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -44,6 +68,7 @@
 			isa = PBXGroup;
 			children = (
 				3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */,
+				3D8E7D4A2FAD12D300A1F9C2 /* MindAskTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -73,6 +98,29 @@
 			productReference = 3D6E2B332DCEE6ED00948EB4 /* MindAsk.app */;
 			productType = "com.apple.product-type.application";
 		};
+		3D8E7D492FAD12D300A1F9C2 /* MindAskTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3D8E7D522FAD12D300A1F9C2 /* Build configuration list for PBXNativeTarget "MindAskTests" */;
+			buildPhases = (
+				3D8E7D462FAD12D300A1F9C2 /* Sources */,
+				3D8E7D472FAD12D300A1F9C2 /* Frameworks */,
+				3D8E7D482FAD12D300A1F9C2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3D8E7D4F2FAD12D300A1F9C2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3D8E7D4B2FAD12D300A1F9C2 /* MindAskTests */,
+			);
+			name = MindAskTests;
+			packageProductDependencies = (
+			);
+			productName = MindAskTests;
+			productReference = 3D8E7D4A2FAD12D300A1F9C2 /* MindAskTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -80,11 +128,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1630;
+				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 1630;
 				TargetAttributes = {
 					3D6E2B322DCEE6ED00948EB4 = {
 						CreatedOnToolsVersion = 16.3;
+					};
+					3D8E7D492FAD12D300A1F9C2 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 3D6E2B322DCEE6ED00948EB4;
 					};
 				};
 			};
@@ -102,12 +154,20 @@
 			projectRoot = "";
 			targets = (
 				3D6E2B322DCEE6ED00948EB4 /* MindAsk */,
+				3D8E7D492FAD12D300A1F9C2 /* MindAskTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		3D6E2B312DCEE6ED00948EB4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D8E7D482FAD12D300A1F9C2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -124,7 +184,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3D8E7D462FAD12D300A1F9C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3D8E7D4F2FAD12D300A1F9C2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3D6E2B322DCEE6ED00948EB4 /* MindAsk */;
+			targetProxy = 3D8E7D4E2FAD12D300A1F9C2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3D6E2B3C2DCEE6ED00948EB4 /* Debug */ = {
@@ -322,6 +397,50 @@
 			};
 			name = Release;
 		};
+		3D8E7D502FAD12D300A1F9C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HG54MS3295;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.PedroSantos.MindAskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindAsk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindAsk";
+			};
+			name = Debug;
+		};
+		3D8E7D512FAD12D300A1F9C2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HG54MS3295;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.PedroSantos.MindAskTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindAsk.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindAsk";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -339,6 +458,15 @@
 			buildConfigurations = (
 				3D6E2B3F2DCEE6ED00948EB4 /* Debug */,
 				3D6E2B402DCEE6ED00948EB4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3D8E7D522FAD12D300A1F9C2 /* Build configuration list for PBXNativeTarget "MindAskTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3D8E7D502FAD12D300A1F9C2 /* Debug */,
+				3D8E7D512FAD12D300A1F9C2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

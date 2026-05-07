@@ -42,6 +42,7 @@ struct Thoughts: View {
                                 Text("O que você pensou hoje?")
                                     .foregroundColor(.customLightGray)
                                     .padding([.top, .leading], 16)
+                                    .allowsHitTesting(false)
                             }
                         }
                     )

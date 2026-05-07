@@ -40,6 +40,7 @@ struct Quote: View {
                         Text("Resuma seu dia em uma frase")
                             .foregroundColor(.customLightGray)
                             .padding(.leading, 32)
+                            .allowsHitTesting(false)
                     }
                 }
                 .padding(.bottom, 16)

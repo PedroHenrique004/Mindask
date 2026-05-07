@@ -21,6 +21,7 @@ struct CreateReflection: View {
 
     let referenceDate: Date
     @Binding var updateTrigger: UUID
+    var existingReflection: ReflectionModel? = nil
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -46,23 +47,29 @@ struct CreateReflection: View {
                         buttonMensage: "Salvar",
                         action: {
                             if isValidReflection() {
-                                let newReflection = ReflectionModel(
-                                    dailyPhrase: dailyPhrase,
-                                    id: UUID(),
-                                    createdTo: referenceDate,
-                                    grade: grade,
-                                    reflection: reflectionText,
-                                    notificationHour: nil
-                                )
+                                if let existing = existingReflection {
+                                    existing.dailyPhrase = dailyPhrase
+                                    existing.grade = grade
+                                    existing.reflection = reflectionText
+                                } else {
+                                    let newReflection = ReflectionModel(
+                                        dailyPhrase: dailyPhrase,
+                                        id: UUID(),
+                                        createdTo: referenceDate,
+                                        grade: grade,
+                                        reflection: reflectionText,
+                                        notificationHour: nil
+                                    )
 
-                                modelContext.insert(newReflection)
+                                    modelContext.insert(newReflection)
+                                    
+                                    reflectionNotification(
+                                        for: newReflection.createdTo,
+                                        at: newReflection.notificationHour ?? Date(),
+                                        id: newReflection.id.uuidString
+                                    )
+                                }
                                 try? modelContext.save()
-
-                                reflectionNotification(
-                                    for: newReflection.createdTo,
-                                    at: newReflection.notificationHour ?? Date(),
-                                    id: newReflection.id.uuidString
-                                )
 
                                 updateTrigger = UUID()
                                 dismiss()
@@ -76,6 +83,13 @@ struct CreateReflection: View {
                         Button("OK", role: .cancel) { }
                     }
                 }
+            }
+        }
+        .onAppear {
+            if let reflection = existingReflection {
+                dailyPhrase = reflection.dailyPhrase
+                grade = reflection.grade
+                reflectionText = reflection.reflection
             }
         }
     }
