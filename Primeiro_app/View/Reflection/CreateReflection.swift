@@ -48,9 +48,15 @@ struct CreateReflection: View {
                         action: {
                             if isValidReflection() {
                                 if let existing = existingReflection {
+                                    let contentChanged = existing.dailyPhrase != dailyPhrase || existing.grade != grade || existing.reflection != reflectionText
+                                    
                                     existing.dailyPhrase = dailyPhrase
                                     existing.grade = grade
                                     existing.reflection = reflectionText
+                                    
+                                    if contentChanged {
+                                        existing.aiInsight = nil
+                                    }
                                 } else {
                                     let newReflection = ReflectionModel(
                                         dailyPhrase: dailyPhrase,

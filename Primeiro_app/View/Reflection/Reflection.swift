@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import FoundationModels
 
 struct Reflection: View {
 
@@ -7,6 +8,8 @@ struct Reflection: View {
     let reflection: ReflectionModel
     @Binding var updateTrigger: UUID
     @State private var isEditing: Bool = false
+    @State private var isGeneratingInsight: Bool = false
+    @State private var insightError: String? = nil
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -67,8 +70,66 @@ struct Reflection: View {
                                 .foregroundColor(.white)
                                 .font(.body)
                                 .padding(.horizontal)
+                                
+                            if let insight = reflection.aiInsight {
+                                HStack {
+                                    Text("💡 Insight da IA:")
+                                        .foregroundColor(.customGreen)
+                                        .font(.title3)
+                                        .fontWeight(.bold)
+                                        
+                                    Spacer()
+                                    
+                                    Button(action: generateInsight) {
+                                        if isGeneratingInsight {
+                                            ProgressView()
+                                                .tint(.customGreen)
+                                        } else {
+                                            Image(systemName: "arrow.triangle.2.circlepath")
+                                                .foregroundColor(.customGreen)
+                                                .font(.title3)
+                                        }
+                                    }
+                                    .disabled(isGeneratingInsight)
+                                }
+                                .padding(.horizontal)
+                                .padding(.top, 16)
+                                .padding(.bottom, 8)
+                                
+                                Text(insight)
+                                    .foregroundColor(.white)
+                                    .font(.body)
+                                    .italic()
+                                    .padding(.horizontal)
+                            } else {
+                                Button(action: generateInsight) {
+                                    if isGeneratingInsight {
+                                        ProgressView()
+                                            .tint(.customGreen)
+                                            .padding(.horizontal)
+                                    } else {
+                                        HStack {
+                                            Image(systemName: "sparkles")
+                                            Text("Gerar Insight com IA")
+                                        }
+                                        .foregroundColor(.customGreen)
+                                        .fontWeight(.semibold)
+                                        .padding(.horizontal)
+                                    }
+                                }
+                                .disabled(isGeneratingInsight)
+                                .padding(.top, 16)
+                            }
+
+                            if let error = insightError {
+                                Text(error)
+                                    .foregroundColor(.red)
+                                    .font(.caption)
+                                    .padding(.horizontal)
+                            }
                         }
                         .padding(.top, 16)
+                        .padding(.bottom, 32)
                     }
                     
                     if Calendar.current.isDateInToday(referenceDate) {
@@ -90,6 +151,48 @@ struct Reflection: View {
                 updateTrigger: $updateTrigger,
                 existingReflection: reflection
             )
+        }
+    }
+    
+    private func generateInsight() {
+        isGeneratingInsight = true
+        insightError = nil
+        
+        Task {
+            do {
+                let model = SystemLanguageModel.default
+                
+                guard case .available = model.availability else {
+                    await MainActor.run {
+                        insightError = "IA indisponível neste dispositivo."
+                        isGeneratingInsight = false
+                    }
+                    return
+                }
+                
+                let prompt = "O usuário teve um dia nota \(reflection.grade) de 5. Frase do dia: '\(reflection.dailyPhrase)'. Reflexão: '\(reflection.reflection)'. Dê um insight empático e breve."
+                
+                let session = LanguageModelSession(
+                    instructions: Instructions("Você é um mentor empático de bem-estar.")
+                )
+                
+                let response = try await session.respond(to: prompt)
+                
+                await MainActor.run {
+                    reflection.aiInsight = response.content
+                    isGeneratingInsight = false
+                }
+            } catch {
+                await MainActor.run {
+                    let errorStr = error.localizedDescription
+                    if errorStr.contains("GenerationError erro -1") || errorStr.contains("assets") {
+                        insightError = "Os modelos da IA da Apple ainda não foram baixados neste dispositivo/simulador."
+                    } else {
+                        insightError = "Erro: \(errorStr)"
+                    }
+                    isGeneratingInsight = false
+                }
+            }
         }
     }
 }

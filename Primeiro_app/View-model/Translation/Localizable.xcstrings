@@ -56,6 +56,9 @@
         }
       }
     },
+    "💡 Insight da IA:" : {
+
+    },
     "21:00" : {
       "localizations" : {
         "en" : {
@@ -434,6 +437,9 @@
           }
         }
       }
+    },
+    "Gerar Insight com IA" : {
+
     },
     "group_description_placeholder" : {
       "comment" : "Placeholder da descrição do grupo\nPlaceholder do campo nome do grupo",
