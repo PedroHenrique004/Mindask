@@ -10,25 +10,16 @@ struct TaskName: View {
                 .font(.title2)
                 .padding(.leading, 24)
 
-            ZStack(alignment: .leading) {
-                TextField("", text: $taskName)
-                    .foregroundColor(.white)
-                    .font(.body)
-                    .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 8)
-                            .stroke(Color.white, lineWidth: 2)
-                    )
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 16)
-
-                if taskName.isEmpty {
-                    Text("Escolha o nome da sua tarefa")
-                        .foregroundColor(.customLightGray)
-                        .padding(.leading, 32)
-                        .padding(.top, -16)
-                }
-            }
+            TextField("", text: $taskName, prompt: Text("Escolha o nome da sua tarefa").foregroundColor(.customLightGray))
+                .foregroundColor(.white)
+                .font(.body)
+                .padding()
+                .background(
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Color.white, lineWidth: 2)
+                )
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
         }
     }
 }

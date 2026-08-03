@@ -22,31 +22,28 @@ struct Thoughts: View {
                     .padding(.leading, 16)
                     .padding(.bottom, 16)
 
-                TextEditor(text: $dailyReflection)
-                    .foregroundStyle(.white)
-                    .scrollContentBackground(.hidden)
-                    .background(.black)
-                    .font(.body)
-                    .padding(8)
-                    .frame(height: 240)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.black)
-                    )
-                    .overlay(
-                        ZStack(alignment: .topLeading) {
-                            RoundedRectangle(cornerRadius: 8)
+                ZStack(alignment: .topLeading) {
+                    TextEditor(text: $dailyReflection)
+                        .foregroundStyle(.white)
+                        .scrollContentBackground(.hidden)
+                        .background(.black)
+                        .font(.body)
+                        .padding(12)
+                        .frame(height: 240)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
                                 .stroke(Color.white, lineWidth: 2)
+                        )
 
-                            if dailyReflection.isEmpty {
-                                Text("O que você pensou hoje?")
-                                    .foregroundColor(.customLightGray)
-                                    .padding([.top, .leading], 16)
-                                    .allowsHitTesting(false)
-                            }
-                        }
-                    )
-                    .padding(.horizontal, 16)
+                    if dailyReflection.isEmpty {
+                        Text("O que você pensou hoje?")
+                            .foregroundColor(.customLightGray)
+                            .padding(.top, 20)
+                            .padding(.leading, 16)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .padding(.horizontal, 16)
             }
         }
     }

@@ -10,20 +10,15 @@ struct TaskHour: View {
                 .foregroundColor(.white)
                 .padding(.leading)
 
+            Spacer()
+
             DatePicker("", selection: $horarioSelecionado, displayedComponents: .hourAndMinute)
                 .labelsHidden()
-                .padding(8)
-                .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.black)
-                )
                 .colorScheme(.dark)
-                .tint(.white)
-                .padding(.horizontal)
+                .padding(.trailing)
                 
         }
-        .padding(.leading, 8)
-        .background(Color.black)
+        .padding(.vertical, 8)
     }
 }
 

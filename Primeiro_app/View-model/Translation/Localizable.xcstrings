@@ -59,6 +59,9 @@
     "💡 Insight da IA:" : {
 
     },
+    "00" : {
+
+    },
     "21:00" : {
       "localizations" : {
         "en" : {
@@ -506,6 +509,7 @@
       }
     },
     "Horas" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -536,6 +540,7 @@
       }
     },
     "Min" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {

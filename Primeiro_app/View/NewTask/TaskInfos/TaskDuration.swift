@@ -30,16 +30,15 @@ struct TaskDuration: View {
             Text("Duração:")
                 .foregroundColor(.white)
                 .fontWeight(.bold)
-                .padding(.trailing, 24)
-                .padding(.trailing, -10)
+                .padding(.trailing, 16)
             
-            HStack(spacing: 1) {
-                TextField("Horas", text: $hoursText)
+            HStack(spacing: 4) {
+                TextField("00", text: $hoursText)
                     .keyboardType(.numberPad)
-                    .frame(width: 30)
+                    .frame(width: 45)
                     .padding(6)
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(6)
+                    .background(Color.white.opacity(0.15))
+                    .cornerRadius(8)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                     .onTapGesture {
@@ -59,15 +58,15 @@ struct TaskDuration: View {
 
                 Text(":")
                     .foregroundColor(.white)
-                    .font(.footnote)
+                    .font(.headline)
                     .fontWeight(.bold)
 
-                TextField("Min", text: $minutesText)
+                TextField("00", text: $minutesText)
                     .keyboardType(.numberPad)
-                    .frame(width: 30)
+                    .frame(width: 45)
                     .padding(6)
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(6)
+                    .background(Color.white.opacity(0.15))
+                    .cornerRadius(8)
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                     .onTapGesture {
